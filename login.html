@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户登录</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .login-box {
+            background: white;
+            width: 400px;
+            padding: 45px;
+            border-radius: 8px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.1);
+        }
+        .title {
+            text-align: center;
+            font-size: 24px;
+            color: #2c5282;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+        .input-item {
+            margin-bottom: 20px;
+        }
+        .input-item label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: #333;
+        }
+        .input-item input {
+            width: 100%;
+            height: 42px;
+            padding: 0 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .login-btn {
+            width: 100%;
+            height: 44px;
+            background: #3182ce;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .login-btn:hover {
+            background: #2b6cb0;
+        }
+        .msg {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 13px;
+            color: #e53e3e;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <div class="title">用户登录</div>
+    <div class="input-item">
+        <label>用户名</label>
+        <input type="text" id="username" placeholder="请输入用户名">
+    </div>
+    <div class="input-item">
+        <label>密码</label>
+        <input type="password" id="pwd" placeholder="请输入密码">
+    </div>
+    <button class="login-btn" onclick="checkLogin()">登录</button>
+    <div class="msg" id="msg"></div>
+</div>
+
+<script>
+let userList = [];
+
+// 加载 CSV
+window.onload = async function () {
+    try {
+        let res = await fetch("students.csv");
+        let text = await res.text();
+        let lines = text.split(/\r?\n/); // 兼容 Windows / Mac 换行
+        
+        for(let i=1; i<lines.length; i++){
+            let line = lines[i].trim();
+            if(!line) continue;
+            let [user, pwd] = line.split(",");
+            if(user && pwd){
+                userList.push({
+                    user: user.trim(),
+                    pwd: pwd.trim()
+                });
+            }
+        }
+    } catch(e){
+        console.log("加载用户列表失败", e);
+    }
+};
+
+// 登录校验（正确必跳）
+function checkLogin() {
+    let u = document.getElementById("username").value.trim();
+    let p = document.getElementById("pwd").value.trim();
+    let m = document.getElementById("msg");
+
+    if (!u || !p) {
+        m.textContent = "请输入用户名和密码";
+        m.style.display = "block";
+        return;
+    }
+
+    // 匹配账号
+    let success = false;
+    for (let item of userList) {
+        if (item.user === u && item.pwd === p) {
+            success = true;
+            break;
+        }
+    }
+
+    if (success) {
+        m.textContent = "登录成功，正在跳转...";
+        m.style.color = "#22c55e";
+        setTimeout(() => {
+            window.location.href = "index.html"; // ✅ 正确必跳
+        }, 500);
+    } else {
+        m.textContent = "用户名或密码错误";
+        m.style.color = "#ef4444";
+    }
+    m.style.display = "block";
+}
+</script>
+</body>
+</html>
