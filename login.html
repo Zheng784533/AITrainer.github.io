@@ -3,150 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>用户登录</title>
+    <title>登录 — 人工智能训练师考核系统</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: "Microsoft YaHei", sans-serif;
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", 微软雅黑, sans-serif; }
+        body { background: #f0f4f8; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+        .card {
+            background: #fff;
+            border: 1px solid #e6e6e6;
+            border-radius: 6px;
+            width: 360px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
         }
-        body {
-            background-color: #f5f7fa;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-        .login-box {
-            background: white;
-            width: 400px;
-            padding: 45px;
-            border-radius: 8px;
-            box-shadow: 0 0 12px rgba(0,0,0,0.1);
-        }
-        .title {
+        .card-header {
+            background: #0066cc;
+            color: #fff;
             text-align: center;
-            font-size: 24px;
-            color: #2c5282;
-            margin-bottom: 30px;
+            padding: 18px;
+            font-size: 17px;
             font-weight: bold;
         }
-        .input-item {
-            margin-bottom: 20px;
-        }
-        .input-item label {
-            display: block;
-            margin-bottom: 6px;
-            font-size: 14px;
-            color: #333;
-        }
-        .input-item input {
+        .card-body { padding: 28px 28px 24px; }
+        label { display: block; font-size: 13px; color: #555; margin-bottom: 6px; }
+        input {
             width: 100%;
-            height: 42px;
-            padding: 0 12px;
-            border: 1px solid #ddd;
+            padding: 9px 12px;
+            border: 1px solid #d0d0d0;
             border-radius: 4px;
             font-size: 14px;
+            margin-bottom: 16px;
+            outline: none;
+            transition: border-color 0.2s;
         }
-        .login-btn {
+        input:focus { border-color: #0066cc; }
+        .btn {
             width: 100%;
-            height: 44px;
-            background: #3182ce;
-            color: white;
+            padding: 10px;
+            background: #0066cc;
+            color: #fff;
             border: none;
             border-radius: 4px;
-            font-size: 16px;
+            font-size: 15px;
+            font-weight: bold;
             cursor: pointer;
-            margin-top: 10px;
+            transition: background 0.2s;
         }
-        .login-btn:hover {
-            background: #2b6cb0;
-        }
-        .msg {
-            text-align: center;
-            margin-top: 15px;
-            font-size: 13px;
-            color: #e53e3e;
-            display: none;
-        }
+        .btn:hover { background: #0052aa; }
+        .btn:disabled { background: #7aabdd; cursor: not-allowed; }
+        .err { color: #cc0000; font-size: 13px; margin-top: 12px; text-align: center; display: none; }
     </style>
 </head>
 <body>
-
-<div class="login-box">
-    <div class="title">用户登录</div>
-    <div class="input-item">
-        <label>用户名</label>
-        <input type="text" id="username" placeholder="请输入用户名">
+    <div class="card">
+        <div class="card-header">人工智能训练师考核系统</div>
+        <div class="card-body">
+            <label for="user">账号</label>
+            <input type="text" id="user" placeholder="请输入账号" autocomplete="username">
+            <label for="pw">密码</label>
+            <input type="password" id="pw" placeholder="请输入密码" autocomplete="current-password">
+            <button class="btn" id="loginBtn" onclick="login()">登 录</button>
+            <div class="err" id="err">账号或密码错误，请重试</div>
+        </div>
     </div>
-    <div class="input-item">
-        <label>密码</label>
-        <input type="password" id="pwd" placeholder="请输入密码">
-    </div>
-    <button class="login-btn" onclick="checkLogin()">登录</button>
-    <div class="msg" id="msg"></div>
-</div>
 
 <script>
-let userList = [];
-
-// 加载 CSV
-window.onload = async function () {
-    try {
-        let res = await fetch("students.csv");
-        let text = await res.text();
-        let lines = text.split(/\r?\n/); // 兼容 Windows / Mac 换行
-        
-        for(let i=1; i<lines.length; i++){
-            let line = lines[i].trim();
-            if(!line) continue;
-            let [user, pwd] = line.split(",");
-            if(user && pwd){
-                userList.push({
-                    user: user.trim(),
-                    pwd: pwd.trim()
-                });
-            }
-        }
-    } catch(e){
-        console.log("加载用户列表失败", e);
-    }
+const SALT = 'AItrainer_salt_2026';
+const ACCOUNTS = {
+    'AItrainer': '520175fb19cb45b4099017e149d00c45027574ef0f8bd59e1a854d075050fb55','user01': '4d88148d2d694351411af76ec1ff89fc0f4b4e9dd805c2447e4e5235e5c02ccb', 'user02': '0a052fe20de0fed12ef3f966aa7b5f26bd6321c9d2384c5093baa4c0a4e82666', 'user03': 'bbb30964289da02ebc0fe7ec8869bcace5a7a9a8778925b87b23ad81db9b43f7', 'user04': '115a023a3959dea3b8d9d9f1f77705d62983074ea002b47a8a46aeae5adbedd9', 'user05': '908bc750e1eeeb5c50fde95243d2813193c190e1c7445d90ff3c152366cca005', 'user06': 'ae885d5223519e737f52f6a9713bce830457dba5964fed663bd0c32d0d1e0622', 'user07': '66f5de1dfecec7a2c9e7d9a05d010a0eea909d5d33b0a5e8f6545642c47d5294', 'user08': 'dc0f1ec56b7d01f98c2527cf8aa246cea44b3d15c6b62a638b676f15877e5f9c', 'user09': '081e7b28d7b1331b2689d082e3db37f678c8c3c610bc432d5a40450cbe0c3de3', 'user10': 'a3c05ee16efdd955ef15941cce10dea56485516de27d979885bc045b826bb035', 'user11': '69aa3b038b9c0da5a01f9efed1edd5b9d18af04ee963d0489cb600ba32595322', 'user12': 'befba16d5f13addad98db701feed0f84cdd1ff4ecacb6b7dc5761b8d99b2246b', 'user13': '49232d4e9a3a95485ef5a3839913a5bdf4875fac2f5d0a11c62324088f50ec5c', 'user14': 'c6a17332c008b28c87ef4bc7edd10ae196c4f8d066248be16e73553f342229bf', 'user15': '0efe104bce48413edf1ffbb34597de5e2bd582fee380505973fada4f4f3c854c', 'user16': '819086f13dbb7e883dca9f51653fe995085c2b3d6ce30f7d94b1d5cc15c8fe43', 'user17': '6de41deac80349ee698c6cc16bbfe7503620af2535d127cffb0444f21b7546e1', 'user18': 'd14d0e82a6a70d58973a36a72f800945f1cc2c8204cf7ed5f104ff0123edf111', 'user19': '0e0ca2868684af197b990f1a245497cdc141e8d616f151e3de41a40c15b61a80', 'user20': '25413564e635889923c3752c9a67f238840b2609228e0164d54ec78511c1ad0e', 'user21': 'f1dd47daac70c4004bc0d0fed32fcf3ba83ec15f5909971d583bf273ca241094', 'user22': '3e165e5742f26fb90b4b22a23653c3fe908662e20261d7358d24c336c6594265', 'user23': 'd8bf383d685959186a013de3e15f5f921b25c76cec6d6921777c49288b4b5838', 'user24': 'd78a70eece6acdf5802584f13d44c1146e10c59f72a4de18806d9ad5751e12cd', 'user25': '1ec4e5cf8f62a4ae80b8651a224f2852085c1dc4b902abe45808a0bff4737f85', 'user26': '46c07615085872afe5fc351ef6057cbc4de23b80dc6d89b2f257371c8ef4fdad', 'user27': 'd06b126170167be70f64a998a117761d1210e282cab4d5f998f1229ac0867664', 'user28': '59df787264e060e36c6e21597bc8d14614ae62794612f48694f39047d9164306', 'user29': 'bfaf03555c7c81f0dd8186633b17125d434186e8e06b6d30d75a40f2468f9cd7', 'user30': 'e57b126456684bdc3a15f86a6a1248e975fd8099f70872a97217810b416f2b1f', 'user31': '23102a8436eb5fe5ba22d4ca30134b62dc5bf84585b330f255254a1eec4c647c', 'user32': '6f7117dd7e4be6c6f8b51d6fc82bc5e140e0563636b1cbf5c6da0a967b72e9f8', 'user33': '30a73d79e687b8776e28e31f6e98b32a506da1e2858673ad29ccb6fe74b6338e', 'user34': 'a68157ff702596dc7ec045c744dea9a880f1a06f7dec5c3730d90c7acd563beb', 'user35': 'ac015f7c338290d82bb56b4ea72b7dc1e5f651ec2d35b61623c4b5d6a0854a1c', 'user36': '1f7710a6bc5c037f9c1fe0eb31ec725479cab964dd35488f26899abb8924fbcf', 'user37': '6e47f19846caba62cd4fa50caefa203bf2bb466b1cdd5e5fde5c255ecd9dd2bd', 'user38': '8a78f7967727e2eac058ddff9c16de28e67334a39427b36f6740463d6c18e55e', 'user39': '355569f5f866b0eeffb33c4beadcfb11e5ee7cce3bf16c17816fda1791ef9c66', 'user40': '933e559483dd2f752290148f0b1f9fc35928197fccb6ad85295b8518abbd5623'
 };
 
-// 登录校验（正确必跳）
-function checkLogin() {
-    let u = document.getElementById("username").value.trim();
-    let p = document.getElementById("pwd").value.trim();
-    let m = document.getElementById("msg");
-
-    if (!u || !p) {
-        m.textContent = "请输入用户名和密码";
-        m.style.display = "block";
-        return;
-    }
-
-    // 匹配账号
-    let success = false;
-    for (let item of userList) {
-        if (item.user === u && item.pwd === p) {
-            success = true;
-            break;
-        }
-    }
-
-    if (success) {
-        m.textContent = "登录成功，正在跳转...";
-        m.style.color = "#22c55e";
-        setTimeout(() => {
-            window.location.href = "index.html"; // ✅ 正确必跳
-        }, 500);
-    } else {
-        m.textContent = "用户名或密码错误";
-        m.style.color = "#ef4444";
-    }
-    m.style.display = "block";
+async function deriveKey(password) {
+    const enc = new TextEncoder();
+    const km = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits(
+        { name: 'PBKDF2', salt: enc.encode(SALT), iterations: 100000, hash: 'SHA-256' },
+        km, 256
+    );
+    return [...new Uint8Array(bits)].map(x => x.toString(16).padStart(2, '0')).join('');
 }
+
+async function login() {
+    const user = document.getElementById('user').value.trim();
+    const pw = document.getElementById('pw').value;
+    const btn = document.getElementById('loginBtn');
+    const err = document.getElementById('err');
+    err.style.display = 'none';
+    if (!ACCOUNTS[user]) { err.style.display = 'block'; return; }
+    btn.disabled = true;
+    btn.textContent = '验证中...';
+    const hash = await deriveKey(pw);
+    if (hash === ACCOUNTS[user]) {
+        sessionStorage.setItem('ai_trainer_auth', '1');
+        sessionStorage.setItem('ai_trainer_user', user);
+        location.href = user === 'AItrainer' ? 'admin.html' : 'index.html';
+    } else {
+        err.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = '登 录';
+    }
+}
+
+document.getElementById('pw').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
+document.getElementById('user').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('pw').focus(); });
 </script>
 </body>
 </html>

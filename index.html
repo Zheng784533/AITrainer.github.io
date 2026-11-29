@@ -331,9 +331,10 @@
     </style>
 </head>
 <body>
+<script>if(!sessionStorage.getItem('ai_trainer_auth'))location.replace('login.html?from='+encodeURIComponent(location.href));</script>
     <!-- 蓝色顶部页头导航（恢复保留） -->
     <div class="top-nav">
-        
+        <a class="right-nav" href="login.html" onclick="sessionStorage.removeItem('ai_trainer_auth')">退出登录</a>
     </div>
 
     <!-- 主标题 -->
@@ -345,55 +346,55 @@
     <div class="grid-container container">
         <div class="column">
             <div class="column-title">1.x 模块</div>
-            <a href="1.1.1.html" class="q-btn" onclick="playWoodenFish()">1.1.1</a>
-            <a href="1.1.2.html" class="q-btn" onclick="playWoodenFish()">1.1.2</a>
-            <a href="1.1.3.html" class="q-btn" onclick="playWoodenFish()">1.1.3</a>
-            <a href="1.1.4.html" class="q-btn" onclick="playWoodenFish()">1.1.4</a>
-            <a href="1.1.5.html" class="q-btn" onclick="playWoodenFish()">1.1.5</a>
-            <a href="1.2.1.html" class="q-btn" onclick="playWoodenFish()">1.2.1</a>
-            <a href="1.2.2.html" class="q-btn" onclick="playWoodenFish()">1.2.2</a>
-            <a href="1.2.3.html" class="q-btn" onclick="playWoodenFish()">1.2.3</a>
-            <a href="1.2.4.html" class="q-btn" onclick="playWoodenFish()">1.2.4</a>
-            <a href="1.2.5.html" class="q-btn" onclick="playWoodenFish()">1.2.5</a>
+            <a href="#" class="q-btn" onclick="openQuestion('1.1.1.html')">1.1.1</a>
+            <a href="#" class="q-btn" onclick="openQuestion('1.1.2.html')">1.1.2</a>
+            <a href="#" class="q-btn" onclick="openQuestion('1.1.3.html')">1.1.3</a>
+            <a href="#" class="q-btn" onclick="openQuestion('1.1.4.html')">1.1.4</a>
+            <a href="#" class="q-btn" onclick="openQuestion('1.1.5.html')">1.1.5</a>
+            <a href="#" class="q-btn" onclick="openQuestion('1.2.1.html')">1.2.1</a>
+            <a href="#" class="q-btn" onclick="openQuestion('1.2.2.html')">1.2.2</a>
+            <a href="#" class="q-btn" onclick="openQuestion('1.2.3.html')">1.2.3</a>
+            <a href="#" class="q-btn" onclick="openQuestion('1.2.4.html')">1.2.4</a>
+            <a href="#" class="q-btn" onclick="openQuestion('1.2.5.html')">1.2.5</a>
         </div>
         <div class="column">
             <div class="column-title">2.x 模块</div>
-            <a href="2.1.1.html" class="q-btn" onclick="playWoodenFish()">2.1.1</a>
-            <a href="2.1.2.html" class="q-btn" onclick="playWoodenFish()">2.1.2</a>
-            <a href="2.1.3.html" class="q-btn" onclick="playWoodenFish()">2.1.3</a>
-            <a href="2.1.4.html" class="q-btn" onclick="playWoodenFish()">2.1.4</a>
-            <a href="2.1.5.html" class="q-btn" onclick="playWoodenFish()">2.1.5</a>
-            <a href="2.2.1.html" class="q-btn" onclick="playWoodenFish()">2.2.1</a>
-            <a href="2.2.2.html" class="q-btn" onclick="playWoodenFish()">2.2.2</a>
-            <a href="2.2.3.html" class="q-btn" onclick="playWoodenFish()">2.2.3</a>
-            <a href="2.2.4.html" class="q-btn" onclick="playWoodenFish()">2.2.4</a>
-            <a href="2.2.5.html" class="q-btn" onclick="playWoodenFish()">2.2.5</a>
+            <a href="#" class="q-btn" onclick="openQuestion('2.1.1.html')">2.1.1</a>
+            <a href="#" class="q-btn" onclick="openQuestion('2.1.2.html')">2.1.2</a>
+            <a href="#" class="q-btn" onclick="openQuestion('2.1.3.html')">2.1.3</a>
+            <a href="#" class="q-btn" onclick="openQuestion('2.1.4.html')">2.1.4</a>
+            <a href="#" class="q-btn" onclick="openQuestion('2.1.5.html')">2.1.5</a>
+            <a href="#" class="q-btn" onclick="openQuestion('2.2.1.html')">2.2.1</a>
+            <a href="#" class="q-btn" onclick="openQuestion('2.2.2.html')">2.2.2</a>
+            <a href="#" class="q-btn" onclick="openQuestion('2.2.3.html')">2.2.3</a>
+            <a href="#" class="q-btn" onclick="openQuestion('2.2.4.html')">2.2.4</a>
+            <a href="#" class="q-btn" onclick="openQuestion('2.2.5.html')">2.2.5</a>
         </div>
         <div class="column">
             <div class="column-title">3.x 模块</div>
-            <a href="3.1.1.html" class="q-btn" onclick="playWoodenFish()">3.1.1</a>
-            <a href="3.1.2.html" class="q-btn" onclick="playWoodenFish()">3.1.2</a>
-            <a href="3.1.3.html" class="q-btn" onclick="playWoodenFish()">3.1.3</a>
-            <a href="3.1.4.html" class="q-btn" onclick="playWoodenFish()">3.1.4</a>
-            <a href="3.1.5.html" class="q-btn" onclick="playWoodenFish()">3.1.5</a>
-            <a href="3.2.1.html" class="q-btn" onclick="playWoodenFish()">3.2.1</a>
-            <a href="3.2.2.html" class="q-btn" onclick="playWoodenFish()">3.2.2</a>
-            <a href="3.2.3.html" class="q-btn" onclick="playWoodenFish()">3.2.3</a>
-            <a href="3.2.4.html" class="q-btn" onclick="playWoodenFish()">3.2.4</a>
-            <a href="3.2.5.html" class="q-btn" onclick="playWoodenFish()">3.2.5</a>
+            <a href="#" class="q-btn" onclick="openQuestion('3.1.1.html')">3.1.1</a>
+            <a href="#" class="q-btn" onclick="openQuestion('3.1.2.html')">3.1.2</a>
+            <a href="#" class="q-btn" onclick="openQuestion('3.1.3.html')">3.1.3</a>
+            <a href="#" class="q-btn" onclick="openQuestion('3.1.4.html')">3.1.4</a>
+            <a href="#" class="q-btn" onclick="openQuestion('3.1.5.html')">3.1.5</a>
+            <a href="#" class="q-btn" onclick="openQuestion('3.2.1.html')">3.2.1</a>
+            <a href="#" class="q-btn" onclick="openQuestion('3.2.2.html')">3.2.2</a>
+            <a href="#" class="q-btn" onclick="openQuestion('3.2.3.html')">3.2.3</a>
+            <a href="#" class="q-btn" onclick="openQuestion('3.2.4.html')">3.2.4</a>
+            <a href="#" class="q-btn" onclick="openQuestion('3.2.5.html')">3.2.5</a>
         </div>
         <div class="column">
             <div class="column-title">4.x 模块</div>
-            <a href="4.1.1.html" class="q-btn" onclick="playWoodenFish()">4.1.1</a>
-            <a href="4.1.2.html" class="q-btn" onclick="playWoodenFish()">4.1.2</a>
-            <a href="4.1.3.html" class="q-btn" onclick="playWoodenFish()">4.1.3</a>
-            <a href="4.1.4.html" class="q-btn" onclick="playWoodenFish()">4.1.4</a>
-            <a href="4.1.5.html" class="q-btn" onclick="playWoodenFish()">4.1.5</a>
-            <a href="4.2.1.html" class="q-btn" onclick="playWoodenFish()">4.2.1</a>
-            <a href="4.2.2.html" class="q-btn" onclick="playWoodenFish()">4.2.2</a>
-            <a href="4.2.3.html" class="q-btn" onclick="playWoodenFish()">4.2.3</a>
-            <a href="4.2.4.html" class="q-btn" onclick="playWoodenFish()">4.2.4</a>
-            <a href="4.2.5.html" class="q-btn" onclick="playWoodenFish()">4.2.5</a>
+            <a href="#" class="q-btn" onclick="openQuestion('4.1.1.html')">4.1.1</a>
+            <a href="#" class="q-btn" onclick="openQuestion('4.1.2.html')">4.1.2</a>
+            <a href="#" class="q-btn" onclick="openQuestion('4.1.3.html')">4.1.3</a>
+            <a href="#" class="q-btn" onclick="openQuestion('4.1.4.html')">4.1.4</a>
+            <a href="#" class="q-btn" onclick="openQuestion('4.1.5.html')">4.1.5</a>
+            <a href="#" class="q-btn" onclick="openQuestion('4.2.1.html')">4.2.1</a>
+            <a href="#" class="q-btn" onclick="openQuestion('4.2.2.html')">4.2.2</a>
+            <a href="#" class="q-btn" onclick="openQuestion('4.2.3.html')">4.2.3</a>
+            <a href="#" class="q-btn" onclick="openQuestion('4.2.4.html')">4.2.4</a>
+            <a href="#" class="q-btn" onclick="openQuestion('4.2.5.html')">4.2.5</a>
         </div>
     </div>
 
@@ -413,13 +414,18 @@
 
     <!-- 抽题结果展示区 -->
     <div id="resultArea">
-        <div class="result-title">本次抽题（单击题目进入）</div>
+        <div class="result-title">本次抽题（单击题目进入）<span id="scoreSummary" style="float:right;color:#0066cc;font-size:15px;font-weight:bold;"></span></div>
         <div class="result-list" id="resultList"></div>
     </div>
 
     <!-- 底部版权 -->
     <div class="footer">
         人工智能训练师考核学习系统 © 2026 
+    </div>
+
+    <!-- iframe 覆盖层 -->
+    <div id="qOverlay" style="display:none;position:fixed;inset:0;background:#fff;z-index:1000;">
+        <iframe id="qFrame" style="width:100%;height:100%;border:none;"></iframe>
     </div>
 
     <!-- 木鱼动画 -->
@@ -444,11 +450,30 @@ const allQuestions = [
     "4.1.1.html","4.1.2.html","4.1.3.html","4.1.4.html","4.1.5.html",
     "4.2.1.html","4.2.2.html","4.2.3.html","4.2.4.html","4.2.5.html"
 ];
+const MAX_SCORES = {
+    '1.1.1.html':25,'1.1.2.html':25,'1.1.3.html':20,'1.1.4.html':25,'1.1.5.html':25,
+    '1.2.1.html':25,'1.2.2.html':25,'1.2.3.html':25,'1.2.4.html':25,'1.2.5.html':25,
+    '2.1.1.html':20,'2.1.2.html':15,'2.1.3.html':15,'2.1.4.html':null,'2.1.5.html':20,
+    '2.2.1.html':20,'2.2.2.html':20,'2.2.3.html':20,'2.2.4.html':20,'2.2.5.html':20,
+    '3.1.1.html':100,'3.1.2.html':25,'3.1.3.html':15,'3.1.4.html':25,'3.1.5.html':15,
+    '3.2.1.html':20,'3.2.2.html':20,'3.2.3.html':20,'3.2.4.html':25,'3.2.5.html':25,
+    '4.1.1.html':100,'4.1.2.html':25,'4.1.3.html':100,'4.1.4.html':25,'4.1.5.html':15,
+    '4.2.1.html':300,'4.2.2.html':100,'4.2.3.html':100,'4.2.4.html':20,'4.2.5.html':100
+};
+let _curQ = null;
+
 // 页面加载
 window.onload = function() {
     renderCheckbox();
     const saved = localStorage.getItem('randomQuestions');
     if (saved) renderQuestions(JSON.parse(saved));
+    updateScoreSummary();
+    // 监听 iframe load，处理题目页内"返回"按钮导致的嵌套跳转
+    document.getElementById('qFrame').addEventListener('load', function() {
+        try {
+            if (this.contentDocument.location.href.includes('index.html')) closeQuestion();
+        } catch(e) {}
+    });
 };
 // 生成勾选框
 function renderCheckbox() {
@@ -495,11 +520,37 @@ function renderQuestions(questions) {
     questions.forEach(q => {
         const a = document.createElement("a");
         a.className = "result-item";
-        a.href = q;
+        a.href = "#";
         a.textContent = q.replace(".html", "");
-        a.onclick = playWoodenFish;
+        a.onclick = (e) => { e.preventDefault(); openQuestion(q); };
         list.appendChild(a);
     });
+}
+// 打开题目（iframe 覆盖层）
+function openQuestion(q) {
+    _curQ = q;
+    document.getElementById('qFrame').src = q;
+    document.getElementById('qOverlay').style.display = 'block';
+    playWoodenFish();
+}
+// 关闭题目并保存分数
+function closeQuestion() {
+    document.getElementById('qOverlay').style.display = 'none';
+    document.getElementById('qFrame').src = '';
+    _curQ = null;
+    updateScoreSummary();
+}
+window.addEventListener('message', function(e) {
+    if (e.data === 'backToIndex') closeQuestion();
+});
+// 更新累计总分显示
+function updateScoreSummary() {
+    const scores = JSON.parse(localStorage.getItem('qScores') || '{}');
+    const keys = Object.keys(scores);
+    if (!keys.length) { document.getElementById('scoreSummary').textContent = ''; return; }
+    const total = keys.reduce((s, k) => s + scores[k], 0);
+    const maxTotal = keys.reduce((s, k) => s + (MAX_SCORES[k] || 0), 0);
+    document.getElementById('scoreSummary').textContent = `累计得分：${total} / ${maxTotal}`;
 }
 // 木鱼成功动画
 function playWoodenFish() {

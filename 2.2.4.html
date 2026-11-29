@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -228,9 +228,9 @@
         }
     </style>
 </head>
-<body>
+<body><script>if(!sessionStorage.getItem("ai_trainer_auth"))location.replace("login.html?from="+encodeURIComponent(location.href));</script>
     <div class="exam-header">
-        <button class="back-btn" onclick="location.href='index.html'">← 返回</button>
+        <button class="back-btn" onclick="window.parent.postMessage('backToIndex','*')">← 返回</button>
         人工智能训练师（三级）操作技能考核 - 2.2.4 低碳生活行为影响因素预测线性回归模型开发与测试
     </div>
     <div class="container">
@@ -515,5 +515,33 @@ with open(report_filename_xgb, 'w') as f:
         document.getElementById('answerComparison').style.display = 'none';
     };
 </script>
+<script>
+(function(){
+  var key = location.pathname.split('/').pop() || location.href.split('/').pop();
+  var ids = ['finalScore','scoreValue','scoreText','totalScore','scoreResult'];
+  function extractScore(el, id) {
+    var t = el.textContent || el.innerText || '';
+    if (id === 'scoreText' || id === 'totalScore') { var m = t.match(/^(\d+)/); return m ? parseInt(m[1]) : null; }
+    var n = parseFloat(t); return (!isNaN(n) && n > 0) ? n : null;
+  }
+  function observe() {
+    ids.forEach(function(id){
+      var el = document.getElementById(id);
+      if (!el) return;
+      new MutationObserver(function(){
+        var s = extractScore(el, id);
+        if (s !== null && s > 0) {
+          var scores = JSON.parse(localStorage.getItem('qScores')||'{}');
+          scores[key] = s;
+          localStorage.setItem('qScores', JSON.stringify(scores));
+        }
+      }).observe(el, {childList:true, characterData:true, subtree:true});
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', observe);
+  else observe();
+})();
+</script>
+<script src="score-tracker.js"></script>
 </body>
 </html>

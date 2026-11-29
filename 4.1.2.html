@@ -1,309 +1,347 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>4.1.2 网页爬虫 - 原题+答题</title>
+    <title>人工智能训练师（三级）操作技能考核 - 4.1.2</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: "Microsoft YaHei", sans-serif;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
         }
         
         body {
             background-color: #f5f7fa;
-            padding: 20px;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .exam-header {
+            background: #2c5282;
+            color: #fff;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 20px auto;
+            max-width: 1400px;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .back-btn {
+            background: #fff;
+            color: #2c5282;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
         }
         
         .container {
-            max-width: 1400px;
-            margin: 0 auto;
             display: flex;
-            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto 20px;
+            background: #fff;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0.1);
+            overflow: hidden;
         }
         
-        .left-original {
-            width: 50%;
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            line-height: 2;
-            font-size: 15px;
-            white-space: pre-line;
+        .column {
+            flex: 1;
+            padding: 20px;
+            border-right: 1px solid #e2e8f0;
+            overflow-y: auto;
+            max-height: 85vh;
         }
         
-        .right-answer {
-            width: 50%;
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        .column:last-child {
+            border-right: none;
         }
         
-        .title {
-            text-align: center;
-            color: #2c3e50;
-            margin-bottom: 20px;
-            font-size: 22px;
+        .column:nth-child(1) {
+            flex: 1.1;
         }
         
-        .module-header {
-            background-color: #3498db;
-            color: white;
-            padding: 12px 15px;
-            font-size: 18px;
-            font-weight: bold;
-            border-radius: 6px;
-            margin-bottom: 20px;
-        }
-        
-        .question-item {
-            margin-bottom: 20px;
-        }
-        
-        .question-text {
+        .section-title {
             font-size: 16px;
-            color: #2c3e50;
-            margin-bottom: 10px;
-            font-weight: 500;
-        }
-        
-        .answer-input {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 15px;
-            margin-bottom: 8px;
-        }
-        
-        .correct-answer {
-            background-color: #f8f9fa;
-            padding: 8px 12px;
-            border-radius: 4px;
-            color: #27ae60;
-            font-size: 14px;
-            display: none;
-            margin-bottom: 8px;
-        }
-        
-        .score-info {
-            font-size: 14px;
-            color: #7f8c8d;
-        }
-        
-        .score-display {
-            color: #e74c3c;
             font-weight: bold;
+            margin-bottom: 15px;
+            color: #2d3748;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+        }
+        
+        .question-content {
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .fill-item {
+            margin: 12px 0;
+            font-size: 14px;
+            line-height: 2;
+        }
+        .blank-input {
+            display: inline-block;
+            width: 420px;
+            border: none;
+            border-bottom: 1px solid #666;
+            background: transparent;
+            font-family: inherit;
+            font-size: inherit;
+            outline: none;
+            padding: 0 4px;
+            margin: 0 4px;
         }
         
         .btn-group {
-            text-align: center;
-            margin: 25px 0;
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
         }
         
         .btn {
             padding: 10px 25px;
             border: none;
             border-radius: 4px;
-            font-size: 16px;
             cursor: pointer;
-            margin: 0 10px;
+            font-size: 14px;
+            font-weight: 500;
             transition: all 0.3s;
         }
         
-        .btn-score {
-            background-color: #2ecc71;
-            color: white;
+        .btn-check {
+            background: #3182ce;
+            color: #fff;
         }
         
         .btn-reset {
-            background-color: #e67e22;
-            color: white;
+            background: #e53e3e;
+            color: #fff;
         }
         
-        .btn-show-answers {
-            background-color: #9b59b6;
-            color: white;
-        }
-        
-        .total-score {
-            text-align: center;
-            font-size: 18px;
+        .score-result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0fff4;
+            border: 1px solid #9ae6b4;
+            border-radius: 4px;
+            font-size: 16px;
             font-weight: bold;
-            color: #e74c3c;
-            margin-top: 15px;
-            padding: 12px;
-            background-color: #fff5f5;
-            border-radius: 6px;
+            color: #22543d;
             display: none;
         }
         
-        .correct {
-            border-color: #27ae60 !important;
-            background-color: #f0fff4;
+        .answer-comparison {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff5f5;
+            border: 1px solid #fc8181;
+            border-radius: 4px;
+            display: none;
+            min-height: 120px;
         }
         
-        .incorrect {
-            border-color: #e74c3c !important;
-            background-color: #fff0f0;
+        .comparison-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #c53030;
+        }
+        
+        .correct-answer, .wrong-answer {
+            margin-bottom: 10px;
+            padding: 8px;
+            border-radius: 4px;
+            line-height: 1.8;
+            min-height: 40px;
+        }
+        
+        .correct-answer {
+            background: #e6f9f0;
+            border-left: 4px solid #38a169;
+        }
+        
+        .wrong-answer {
+            background: #fee;
+            border-left: 4px solid #e53e3e;
         }
     </style>
 </head>
 <body>
+<script>if(!sessionStorage.getItem("ai_trainer_auth"))location.replace("login.html?from="+encodeURIComponent(location.href));</script>
+    <div class="exam-header">
+        <button class="back-btn" onclick="window.parent.postMessage('backToIndex','*')">← 返回</button>
+        人工智能训练师（三级）操作技能考核 - 4.1.2 网页爬虫学习目标补充
+    </div>
     <div class="container">
-        <div class="left-original">
-在下划线上填写答案。
+        <!-- 左侧：试卷区域 -->
+        <div class="column">
+            <div class="section-title">考试题目</div>
+            <div class="question-content">
+                <p><strong>准考证号：</strong>__________</p>
+                <p><strong>试题代码：</strong>4.1.2</p>
+                <p><strong>试题名称：</strong>网页爬虫学习目标补充</p>
+                <p><strong>考核时间：</strong>15min</p>
 
-# 根据学习大纲补充学习目标
+                <h3>1. 工作任务</h3>
+                <p>根据课程大纲内容，补充完整各模块对应的<strong>学习目标</strong>，在答题横线处填写标准答案。</p>
 
-网页爬虫基础理论
-学习目标：________________
-内容：
-网页爬虫的概念与原理。
-HTTP/HTTPS 基础、HTML 结构。
-爬虫合法性与注意事项。
+                <h3>2. 课程大纲原文</h3>
+                <p><strong>网页爬虫基础理论</strong></p>
+                <p>内容：网页爬虫的概念与原理。HTTP/HTTPS 基础、HTML 结构。爬虫合法性与注意事项。</p>
+                <br>
+                <p><strong>常用网页爬虫工具简介</strong></p>
+                <p>内容：BeautifulSoup：解析 HTML/XML。Scrapy：高性能爬虫框架。Selenium：模拟浏览器操作。</p>
+                <br>
+                <p><strong>网页数据解析</strong></p>
+                <p>内容：使用 BeautifulSoup 解析网页。XPath、CSS 选择器提取数据。解析实战：新闻、表格、图片。</p>
+                <br>
+                <p><strong>Scrapy框架实战</strong></p>
+                <p>内容：Scrapy 项目创建与配置。爬虫编写、数据提取、存储。实战：爬取指定网站数据集。</p>
+                <br>
+                <p><strong>数据清洗与处理</strong></p>
+                <p>内容：数据去重、缺失值处理。数据格式转换与标准化。清洗后数据存储与导出。</p>
+                <br>
+                <p><strong>综合项目：康复数据爬取与整理</strong></p>
+                <p>学习目标：综合运用爬虫技术完成数据采集。</p>
+                <br>
+                <p><strong>总结与答疑</strong></p>
+                <p>学习目标：巩固爬虫知识，解决问题。</p>
+                <br>
+                <p><strong>测试评估</strong></p>
+                <p>学习目标：检验爬虫知识与实操能力。</p>
 
-常用网页爬虫工具简介
-学习目标：________________
-内容：
-BeautifulSoup：解析 HTML/XML。
-Scrapy：高性能爬虫框架。
-Selenium：模拟浏览器操作。
+                <h3>3. 技能要求</h3>
+                <p>(1) 理解网页爬虫全流程与各模块学习要点；</p>
+                <p>(2) 准确归纳对应模块的学习目标。</p>
 
-网页数据解析
-学习目标：________________
-内容：
-使用 BeautifulSoup 解析网页。
-XPath、CSS 选择器提取数据。
-解析实战：新闻、表格、图片。
-
-Scrapy框架实战
-学习目标：________________
-内容：
-Scrapy 项目创建与配置。
-爬虫编写、数据提取、存储。
-实战：爬取指定网站数据集。
-
-数据清洗与处理
-学习目标：________________
-内容：
-数据去重、缺失值处理。
-数据格式转换与标准化。
-清洗后数据存储与导出。
-
-综合项目：康复数据爬取与整理
-学习目标：综合运用爬虫技术完成数据采集。
-内容：
-爬取康复相关公开数据。
-数据清洗、去重、格式化。
-数据导出与项目总结。
-
-总结与答疑
-学习目标：巩固爬虫知识，解决问题。
-内容：
-爬虫流程回顾、常见问题解答。
-
-测试评估
-学习目标：检验爬虫知识与实操能力。
-内容：
-理论笔试 + 现场爬取任务。
+                <h3>4. 分值说明</h3>
+                <p>共5道填空题，每题5分，总分25分。</p>
+            </div>
         </div>
 
-        <div class="right-answer">
-            <h2 class="title">4.1.2 网页爬虫 — 答题区</h2>
-            <div class="module-header">请填写下划线部分</div>
-
-            <div class="question-item" data-score="5" data-correct="了解网页爬虫的概念、工作流程和基本结构">
-                <div class="question-text">网页爬虫基础理论 学习目标：</div>
-                <input type="text" class="answer-input" placeholder="请输入答案">
-                <div class="correct-answer">正确答案：了解网页爬虫的概念、工作流程和基本结构</div>
-                <div class="score-info">本题分值：<span class="score-display">5分</span></div>
-            </div>
-
-            <div class="question-item" data-score="5" data-correct="了解BeautifulSoup、Scrapy和Selenium的基本功能和特点">
-                <div class="question-text">常用网页爬虫工具简介 学习目标：</div>
-                <input type="text" class="answer-input" placeholder="请输入答案">
-                <div class="correct-answer">正确答案：了解BeautifulSoup、Scrapy和Selenium的基本功能和特点</div>
-                <div class="score-info">本题分值：<span class="score-display">5分</span></div>
-            </div>
-
-            <div class="question-item" data-score="5" data-correct="掌握解析和提取网页数据的方法和实践操作技巧">
-                <div class="question-text">网页数据解析 学习目标：</div>
-                <input type="text" class="answer-input" placeholder="请输入答案">
-                <div class="correct-answer">正确答案：掌握解析和提取网页数据的方法和实践操作技巧</div>
-                <div class="score-info">本题分值：<span class="score-display">5分</span></div>
-            </div>
-
-            <div class="question-item" data-score="5" data-correct="掌握创建Scrapy框架项目来抓取、存储和导出数据的方法和实践操作技巧">
-                <div class="question-text">Scrapy框架实战 学习目标：</div>
-                <input type="text" class="answer-input" placeholder="请输入答案">
-                <div class="correct-answer">正确答案：掌握创建Scrapy框架项目来抓取、存储和导出数据的方法和实践操作技巧</div>
-                <div class="score-info">本题分值：<span class="score-display">5分</span></div>
-            </div>
-
-            <div class="question-item" data-score="5" data-correct="掌握数据清洗与处理方法和实践操作技巧">
-                <div class="question-text">数据清洗与处理 学习目标：</div>
-                <input type="text" class="answer-input" placeholder="请输入答案">
-                <div class="correct-answer">正确答案：掌握数据清洗与处理方法和实践操作技巧</div>
-                <div class="score-info">本题分值：<span class="score-display">5分</span></div>
+        <!-- 右侧：答题填空区 -->
+        <div class="column">
+            <div class="section-title">答题填空区</div>
+            <div class="question-content">
+                <div class="fill-item">
+                    1. 网页爬虫基础 学习目标：
+                    <input type="text" class="blank-input" id="q1">
+                </div>
+                <div class="fill-item">
+                    2. 常用网页爬虫工具简介 学习目标：
+                    <input type="text" class="blank-input" id="q2">
+                </div>
+                <div class="fill-item">
+                    3. 网页数据解析 学习目标：
+                    <input type="text" class="blank-input" id="q3">
+                </div>
+                <div class="fill-item">
+                    4. Scrapy框架实战 学习目标：
+                    <input type="text" class="blank-input" id="q4">
+                </div>
+                <div class="fill-item">
+                    5. 数据清洗与处理 学习目标：
+                    <input type="text" class="blank-input" id="q5">
+                </div>
             </div>
 
             <div class="btn-group">
-                <button class="btn btn-score" onclick="calculateScore()">自动评分</button>
-                <button class="btn btn-show-answers" onclick="showAnswers()">显示答案</button>
-                <button class="btn btn-reset" onclick="resetForm()">重置</button>
+                <button class="btn btn-check" id="btnCheck">检查打分</button>
+                <button class="btn btn-reset" id="btnReset">重置答案</button>
             </div>
 
-            <div class="total-score" id="totalScore">本题得分：<span id="scoreValue">0</span>/25分</div>
+            <div class="score-result">
+                本次得分：<span id="finalScore">0</span> / 25 分
+            </div>
+            <div class="answer-comparison">
+                <div class="comparison-title">答案对比</div>
+                <div class="wrong-answer" id="wrongAnswer">无错误</div>
+                <div class="correct-answer" id="correctAnswer">无正确答案</div>
+            </div>
         </div>
     </div>
 
 <script>
-function calculateScore() {
-    let totalScore = 0;
-    const questions = document.querySelectorAll('.question-item');
-    
-    questions.forEach(item => {
-        const userAnswer = item.querySelector('.answer-input').value.trim();
-        const correctAnswer = item.dataset.correct;
-        const score = parseInt(item.dataset.score);
-        
-        item.querySelector('.answer-input').classList.remove('correct', 'incorrect');
-        
-        if (userAnswer === '') {
-            item.querySelector('.answer-input').classList.add('incorrect');
-        } else if (userAnswer === correctAnswer || userAnswer.includes(correctAnswer) || correctAnswer.includes(userAnswer)) {
-            totalScore += score;
-            item.querySelector('.answer-input').classList.add('correct');
-        } else {
-            item.querySelector('.answer-input').classList.add('incorrect');
-        }
-    });
-    
-    document.getElementById('scoreValue').textContent = totalScore;
-    document.getElementById('totalScore').style.display = 'block';
-}
+    // 模糊匹配规则（与4.1.1保持一致）
+    function fuzzyMatch(user, correct) {
+        if (!user) return false;
+        user = user.trim().toLowerCase().replace(/\s+/g, '');
+        correct = correct.trim().toLowerCase().replace(/\s+/g, '');
+        return user === correct || user.includes(correct) || correct.includes(user);
+    }
 
-function showAnswers() {
-    document.querySelectorAll('.correct-answer').forEach(ans => {
-        ans.style.display = 'block';
-    });
-}
+    // 标准答案 & 评分规则（完全保留原内容）
+    const scoring = [
+        { id:"q1", ans:"了解网页爬虫的概念、工作流程和基本结构", score:5 },
+        { id:"q2", ans:"了解BeautifulSoup、Scrapy和Selenium的基本功能和特点", score:5 },
+        { id:"q3", ans:"掌握解析和提取网页数据的方法和实践操作技巧", score:5 },
+        { id:"q4", ans:"掌握创建Scrapy框架项目来抓取、存储和导出数据的方法和实践操作技巧", score:5 },
+        { id:"q5", ans:"掌握数据清洗与处理方法和实践操作技巧", score:5 }
+    ];
 
-function resetForm() {
-    document.querySelectorAll('.answer-input').forEach(input => {
-        input.value = '';
-        input.classList.remove('correct', 'incorrect');
-    });
-    document.querySelectorAll('.correct-answer').forEach(ans => {
-        ans.style.display = 'none';
-    });
-    document.getElementById('totalScore').style.display = 'none';
-}
+    document.getElementById('btnCheck').onclick = function(){
+        let total = 0;
+        let wrong = [];
+        let right = [];
+        scoring.forEach(item => {
+            const val = document.getElementById(item.id).value.trim();
+            if (fuzzyMatch(val, item.ans)) {
+                total += item.score;
+                right.push(`✅ ${item.id}：正确 +${item.score}分`);
+            } else {
+                wrong.push(`❌ ${item.id} 正确答案：${item.ans}`);
+            }
+        });
+        total = Math.min(total,25);
+        document.getElementById('finalScore').textContent = total;
+        document.getElementById('scoreResult').style.display = 'block';
+        document.getElementById('answerComparison').style.display = 'block';
+        document.getElementById('wrongAnswer').innerHTML = wrong.join('<br>') || '无错误';
+        document.getElementById('correctAnswer').innerHTML = right.join('<br>') || '全部正确';
+    };
+
+    document.getElementById('btnReset').onclick = function(){
+        document.querySelectorAll('.blank-input').forEach(i=>i.value='');
+        document.getElementById('scoreResult').style.display = 'none';
+        document.getElementById('answerComparison').style.display = 'none';
+    };
 </script>
+<script>
+(function(){
+  var key = location.pathname.split('/').pop() || location.href.split('/').pop();
+  var ids = ['finalScore','scoreValue','scoreText','totalScore','scoreResult'];
+  function extractScore(el, id) {
+    var t = el.textContent || el.innerText || '';
+    if (id === 'scoreText' || id === 'totalScore') { var m = t.match(/^(\d+)/); return m ? parseInt(m[1]) : null; }
+    var n = parseFloat(t); return (!isNaN(n) && n > 0) ? n : null;
+  }
+  function observe() {
+    ids.forEach(function(id){
+      var el = document.getElementById(id);
+      if (!el) return;
+      new MutationObserver(function(){
+        var s = extractScore(el, id);
+        if (s !== null && s > 0) {
+          var scores = JSON.parse(localStorage.getItem('qScores')||'{}');
+          scores[key] = s;
+          localStorage.setItem('qScores', JSON.stringify(scores));
+        }
+      }).observe(el, {childList:true, characterData:true, subtree:true});
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', observe);
+  else observe();
+})();
+</script>
+<script src="score-tracker.js"></script>
 </body>
 </html>

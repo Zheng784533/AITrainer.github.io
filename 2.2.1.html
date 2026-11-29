@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -213,9 +213,9 @@
         }
     </style>
 </head>
-<body>
+<body><script>if(!sessionStorage.getItem("ai_trainer_auth"))location.replace("login.html?from="+encodeURIComponent(location.href));</script>
     <div class="exam-header">
-        <button class="back-btn" onclick="location.href='index.html'">← 返回</button>
+        <button class="back-btn" onclick="window.parent.postMessage('backToIndex','*')">← 返回</button>
         人工智能训练师（三级）操作技能考核 - 2.2.1 智能信用评分Logistic回归模型开发与测试
     </div>
     <div class="container">
@@ -296,7 +296,7 @@ X = data.drop(['SeriousDlqin2yrs', 'Unnamed: 0'], axis=1)
 y = data['SeriousDlqin2yrs']
 
 # M2：训练集与测试集的准确划分（1分）
-X_train, X_test, y_train, y_test = <input type="text" class="blank" id="M2">
+X_train, X_test, y_train, y_test = <input type="text" class="blank" id="M2">, random_state=42)
 
 # M3：初始化Logistic回归模型（2分）
 model = <input type="text" class="blank" id="M3">
@@ -402,7 +402,7 @@ print(f"重新采样后的模型准确率: {accuracy_resampled:.2f}")
         { id: "M1_1", ans: "pd.read_csv('finance.csv')", score: 1, desc: "M1-加载数据集" },
         { id: "M1_2", ans: "data.head()", score: 1, desc: "M1-显示前五行" },
         // M2：1分（划分训练测试集）
-        { id: "M2", ans: "train_test_split(X,y,test_size=0.2,random_state=42)", score: 1, desc: "M2-划分训练集测试集" },
+        { id: "M2", ans: "train_test_split(X,y,test_size=0.2", score: 1, desc: "M2-划分训练集测试集" },
         // M3：2分（初始化模型）
         { id: "M3", ans: "LogisticRegression(max_iter=1000)", score: 2, desc: "M3-初始化Logistic回归模型" },
         // M4：2分（训练模型）
@@ -487,5 +487,33 @@ print(f"重新采样后的模型准确率: {accuracy_resampled:.2f}")
         document.getElementById('answerComparison').style.display = 'none';
     };
 </script>
+<script>
+(function(){
+  var key = location.pathname.split('/').pop() || location.href.split('/').pop();
+  var ids = ['finalScore','scoreValue','scoreText','totalScore','scoreResult'];
+  function extractScore(el, id) {
+    var t = el.textContent || el.innerText || '';
+    if (id === 'scoreText' || id === 'totalScore') { var m = t.match(/^(\d+)/); return m ? parseInt(m[1]) : null; }
+    var n = parseFloat(t); return (!isNaN(n) && n > 0) ? n : null;
+  }
+  function observe() {
+    ids.forEach(function(id){
+      var el = document.getElementById(id);
+      if (!el) return;
+      new MutationObserver(function(){
+        var s = extractScore(el, id);
+        if (s !== null && s > 0) {
+          var scores = JSON.parse(localStorage.getItem('qScores')||'{}');
+          scores[key] = s;
+          localStorage.setItem('qScores', JSON.stringify(scores));
+        }
+      }).observe(el, {childList:true, characterData:true, subtree:true});
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', observe);
+  else observe();
+})();
+</script>
+<script src="score-tracker.js"></script>
 </body>
 </html>

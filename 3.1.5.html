@@ -1,554 +1,458 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>智能家居环境控制模拟考试</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
-    <script>
-        // 配置Tailwind自定义主题
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#1E40AF',
-                        secondary: '#3B82F6',
-                        accent: '#60A5FA',
-                        neutral: '#F3F4F6',
-                        dark: '#1F2937',
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                    },
-                }
-            }
+    <title>人工智能训练师（三级）操作技能考核 - 3.1.5</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
         }
-    </script>
-    <style type="text/tailwindcss">
-        @layer utilities {
-            .content-auto {
-                content-visibility: auto;
-            }
-            .scrollbar-thin {
-                scrollbar-width: thin;
-            }
-            .scrollbar-thumb-rounded {
-                scrollbar-color: #94A3B8 #F1F5F9;
-            }
-            .scrollbar-thumb-rounded::-webkit-scrollbar {
-                width: 6px;
-            }
-            .scrollbar-thumb-rounded::-webkit-scrollbar-track {
-                background: #F1F5F9;
-            }
-            .scrollbar-thumb-rounded::-webkit-scrollbar-thumb {
-                background-color: #94A3B8;
-                border-radius: 3px;
-            }
-            .code-editor {
-                font-family: 'Fira Code', 'Consolas', monospace;
-                line-height: 1.6;
-            }
-            .btn-hover {
-                @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5;
-            }
-            .card-shadow {
-                @apply shadow-md hover:shadow-lg transition-shadow duration-300;
-            }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .exam-header {
+            background: #2c5282;
+            color: #fff;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 20px auto;
+            max-width: 1400px;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .back-btn {
+            background: #fff;
+            color: #2c5282;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto 20px;
+            background: #fff;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .column {
+            flex: 1;
+            padding: 20px;
+            border-right: 1px solid #e2e8f0;
+            overflow-y: auto;
+            max-height: 85vh;
+        }
+        
+        .column:last-child {
+            border-right: none;
+        }
+
+        .column:nth-child(1) {
+            flex: 1.1;
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #2d3748;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+        }
+        
+        .question-content {
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .question-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 13px;
+        }
+        .question-content table th,
+        .question-content table td {
+            border: 1px solid #ccc;
+            padding: 6px;
+            text-align: center;
+        }
+        .text-answer {
+            width: 100%;
+            height: 80px;
+            margin: 8px 0;
+            padding: 8px;
+            border: 1px solid #ddd;
+            font-size: 13px;
+            resize: vertical;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-check {
+            background: #3182ce;
+            color: #fff;
+        }
+        
+        .btn-reset {
+            background: #e53e3e;
+            color: #fff;
+        }
+        
+        .score-result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0fff4;
+            border: 1px solid #9ae6b4;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #22543d;
+            display: none;
+        }
+        
+        .answer-comparison {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff5f5;
+            border: 1px solid #fc8181;
+            border-radius: 4px;
+            display: none;
+            min-height: 120px;
+        }
+        
+        .comparison-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #c53030;
+        }
+        
+        .correct-answer, .wrong-answer {
+            margin-bottom: 10px;
+            padding: 8px;
+            border-radius: 4px;
+            line-height: 1.8;
+            min-height: 40px;
+        }
+        
+        .correct-answer {
+            background: #e6f9f0;
+            border-left: 4px solid #38a169;
+        }
+        
+        .wrong-answer {
+            background: #fee;
+            border-left: 4px solid #e53e3e;
         }
     </style>
 </head>
-<body class="bg-gray-50 font-sans text-dark min-h-screen">
-    <!-- 顶部导航栏 -->
-    <header class="bg-primary text-white shadow-md">
-        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
-            <div class="flex items-center space-x-2">
-                <i class="fa fa-graduation-cap text-xl"></i>
-                <h1 class="text-xl md:text-2xl font-bold">智能家居环境控制模拟考试</h1>
-            </div>
-            <button id="backBtn" class="bg-white text-primary px-4 py-2 rounded-md flex items-center space-x-1 btn-hover">
-                <i class="fa fa-arrow-left"></i>
-                <span>返回首页</span>
-            </button>
-        </div>
-    </header>
+<body>
+<script>if(!sessionStorage.getItem("ai_trainer_auth"))location.replace("login.html?from="+encodeURIComponent(location.href));</script>
+    <div class="exam-header">
+        <button class="back-btn" onclick="window.parent.postMessage('backToIndex','*')">← 返回</button>
+        人工智能训练师（三级）操作技能考核 - 3.1.5 智能家居环境控制系统的数据分析与优化
+    </div>
+    <div class="container">
+        <!-- 左侧：试卷区域 -->
+        <div class="column">
+            <div class="section-title">考试题目</div>
+            <div class="question-content">
+                <p><strong>准考证号：</strong>__________</p>
+                <p><strong>试题代码：</strong>3.1.5</p>
+                <p><strong>试题名称：</strong>智能家居环境控制系统的数据分析与优化</p>
+                <p><strong>考核时间：</strong>20min</p>
 
-    <!-- 主内容区 -->
-    <main class="container mx-auto px-4 py-6 md:py-8">
-        <!-- 考试信息卡片 -->
-        <div class="bg-white rounded-lg shadow-md p-4 mb-6">
-            <div class="flex flex-col md:flex-row md:items-center justify-between">
-                <div class="mb-4 md:mb-0">
-                    <h2 class="text-lg md:text-xl font-semibold text-primary">考试说明</h2>
-                    <p class="text-gray-600 mt-1">请根据左侧题目要求，在右侧代码编辑区编写代码，完成后点击"检查答案"按钮进行评分</p>
-                </div>
-                <div class="flex space-x-3">
-                    <button id="resetBtn" class="bg-gray-200 hover:bg-gray-300 text-dark px-4 py-2 rounded-md flex items-center space-x-1 btn-hover">
-                        <i class="fa fa-refresh"></i>
-                        <span>重置题目</span>
-                    </button>
-                    <button id="checkBtn" class="bg-secondary hover:bg-primary text-white px-4 py-2 rounded-md flex items-center space-x-1 btn-hover">
-                        <i class="fa fa-check-circle"></i>
-                        <span>检查答案</span>
-                    </button>
-                </div>
-            </div>
-        </div>
+                <h3>1. 场地设备要求</h3>
+                <p>(1) 人工智能训练师主机 1 台；</p>
+                <p>(2) Python 编译环境；</p>
+                <p>(3) 智能家居环境控制系统数据集。</p>
 
-        <!-- 两列布局 -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- 左侧题目列 -->
-            <div class="bg-white rounded-lg shadow-md p-4 h-[70vh] overflow-y-auto scrollbar-thin scrollbar-thumb-rounded">
-                <h2 class="text-xl font-bold text-primary mb-4 flex items-center">
-                    <i class="fa fa-list-ul mr-2"></i>题目列表
-                </h2>
-                <div id="questionsContainer" class="space-y-6">
-                    <!-- 题目1 -->
-                    <div class="question-item p-4 border border-gray-200 rounded-lg card-shadow" data-question-id="1">
-                        <div class="flex items-start">
-                            <span class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">1</span>
-                            <div>
-                                <h3 class="font-semibold text-lg mb-2">题目1：温度数据统计</h3>
-                                <p class="text-gray-700 mb-3">给定智能家居环境控制系统的温度数据数组，请编写JavaScript函数，计算温度的平均值、最大值和最小值。</p>
-                                <div class="bg-gray-50 p-3 rounded-md text-sm mb-3">
-                                    <p class="font-medium">输入数据格式：</p>
-                                    <pre class="text-gray-600 mt-1">const temperatures = [23.747935, 24.28686, 26.830566, 26.009478, 20.70483, ...];</pre>
-                                </div>
-                                <div class="bg-gray-50 p-3 rounded-md text-sm">
-                                    <p class="font-medium">要求输出：</p>
-                                    <ul class="list-disc list-inside text-gray-600 mt-1">
-                                        <li>平均值（保留2位小数）</li>
-                                        <li>最大值（保留2位小数）</li>
-                                        <li>最小值（保留2位小数）</li>
-                                        <li>返回格式：{ average: 24.56, max: 29.99, min: 20.02 }</li>
-                                    </ul>
-                                </div>
-                                <div class="mt-3 hidden answer-feedback">
-                                    <div class="flex items-center mb-2">
-                                        <i class="fa fa-check-circle text-green-500 mr-2"></i>
-                                        <span class="font-medium text-green-500">回答正确</span>
-                                    </div>
-                                </div>
-                                <div class="mt-3 hidden answer-feedback incorrect">
-                                    <div class="flex items-center mb-2">
-                                        <i class="fa fa-times-circle text-red-500 mr-2"></i>
-                                        <span class="font-medium text-red-500">回答错误</span>
-                                    </div>
-                                    <div class="bg-red-50 p-3 rounded-md text-sm mt-2">
-                                        <p class="font-medium text-red-700 mb-1">正确答案：</p>
-                                        <pre class="text-gray-600 code-editor" id="correctAnswer1"></pre>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <h3>2. 工作任务</h3>
+                <p>智能家居环境控制系统集成温、湿、光照传感器，可智能调节室内环境、管控能耗。请基于数据集完成两项任务：</p>
+                <p>(1) 从<strong>用户环境偏好、系统响应时间、能源消耗</strong>三个维度开展数据分析，报告保存为 <strong>3.1.5-1.docx</strong>；</p>
+                <p>(2) 结合分析结果，提出3个优化方向及对应解决方案，文档保存为 <strong>3.1.5-2.docx</strong>。</p>
+                <p>所有文件统一存放至桌面“准考证号+身份证号后六位”考生文件夹。</p>
 
-                    <!-- 题目2 -->
-                    <div class="question-item p-4 border border-gray-200 rounded-lg card-shadow" data-question-id="2">
-                        <div class="flex items-start">
-                            <span class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">2</span>
-                            <div>
-                                <h3 class="font-semibold text-lg mb-2">题目2：能源消耗筛选</h3>
-                                <p class="text-gray-700 mb-3">给定完整的环境数据数组，请编写JavaScript函数，筛选出能源消耗大于1.5的所有记录，并按能源消耗降序排序。</p>
-                                <div class="bg-gray-50 p-3 rounded-md text-sm mb-3">
-                                    <p class="font-medium">输入数据格式：</p>
-                                    <pre class="text-gray-600 mt-1">const envData = [
-  { timestamp: "2023-12-29 21:00:00", temperature: 23.747935, humidity: 54.0624, light: 511.98373, responseTime: 3.546782, energy: 1.521709 },
-  { timestamp: "2023-04-01 23:00:00", temperature: 24.28686, humidity: 50.541367, light: 439.225932, responseTime: 4.600182, energy: 0.442385 },
-  ...
-];</pre>
-                                </div>
-                                <div class="bg-gray-50 p-3 rounded-md text-sm">
-                                    <p class="font-medium">要求：</p>
-                                    <ul class="list-disc list-inside text-gray-600 mt-1">
-                                        <li>筛选条件：energy > 1.5</li>
-                                        <li>排序方式：按energy降序排列</li>
-                                        <li>返回结果：包含所有符合条件的完整记录对象</li>
-                                    </ul>
-                                </div>
-                                <div class="mt-3 hidden answer-feedback">
-                                    <div class="flex items-center mb-2">
-                                        <i class="fa fa-check-circle text-green-500 mr-2"></i>
-                                        <span class="font-medium text-green-500">回答正确</span>
-                                    </div>
-                                </div>
-                                <div class="mt-3 hidden answer-feedback incorrect">
-                                    <div class="flex items-center mb-2">
-                                        <i class="fa fa-times-circle text-red-500 mr-2"></i>
-                                        <span class="font-medium text-red-500">回答错误</span>
-                                    </div>
-                                    <div class="bg-red-50 p-3 rounded-md text-sm mt-2">
-                                        <p class="font-medium text-red-700 mb-1">正确答案：</p>
-                                        <pre class="text-gray-600 code-editor" id="correctAnswer2"></pre>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <h3>分析参考表格</h3>
+                <p>一、用户环境偏好</p>
+                <table>
+                    <tr>
+                        <th></th>
+                        <th>平均温度</th>
+                        <th>平均湿度</th>
+                        <th>平均光照</th>
+                    </tr>
+                    <tr>
+                        <td>06:00 - 12:00</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>13:00 - 18:00</td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>19:00 - 05:00</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </table>
 
-                    <!-- 题目3 -->
-                    <div class="question-item p-4 border border-gray-200 rounded-lg card-shadow" data-question-id="3">
-                        <div class="flex items-start">
-                            <span class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">3</span>
-                            <div>
-                                <h3 class="font-semibold text-lg mb-2">题目3：响应时间分类</h3>
-                                <p class="text-gray-700 mb-3">请编写JavaScript函数，将环境数据按响应时间分为三类：快速（&lt;2秒）、中等（2-4秒）、慢速（&gt;4秒），并统计每类的数量。</p>
-                                <div class="bg-gray-50 p-3 rounded-md text-sm mb-3">
-                                    <p class="font-medium">输入数据：</p>
-                                    <p class="text-gray-600 mt-1">使用题目2中的envData数组</p>
-                                </div>
-                                <div class="bg-gray-50 p-3 rounded-md text-sm">
-                                    <p class="font-medium">要求输出格式：</p>
-                                    <pre class="text-gray-600 mt-1">{
-  fast: 28,    // 响应时间 < 2秒
-  medium: 45,  // 2秒 ≤ 响应时间 ≤ 4秒
-  slow: 27     // 响应时间 > 4秒
-}</pre>
-                                </div>
-                                <div class="mt-3 hidden answer-feedback">
-                                    <div class="flex items-center mb-2">
-                                        <i class="fa fa-check-circle text-green-500 mr-2"></i>
-                                        <span class="font-medium text-green-500">回答正确</span>
-                                    </div>
-                                </div>
-                                <div class="mt-3 hidden answer-feedback incorrect">
-                                    <div class="flex items-center mb-2">
-                                        <i class="fa fa-times-circle text-red-500 mr-2"></i>
-                                        <span class="font-medium text-red-500">回答错误</span>
-                                    </div>
-                                    <div class="bg-red-50 p-3 rounded-md text-sm mt-2">
-                                        <p class="font-medium text-red-700 mb-1">正确答案：</p>
-                                        <pre class="text-gray-600 code-editor" id="correctAnswer3"></pre>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                <p>二、系统响应时间</p>
+                <table>
+                    <tr>
+                        <td>平均响应时间</td>
+                        <td colspan="2"></td>
+                    </tr>
+                    <tr>
+                        <td>影响因素</td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </table>
 
-            <!-- 右侧代码编辑列 -->
-            <div class="bg-white rounded-lg shadow-md p-4 h-[70vh] flex flex-col">
-                <h2 class="text-xl font-bold text-primary mb-4 flex items-center">
-                    <i class="fa fa-code mr-2"></i>代码编辑区
-                </h2>
-                <div class="flex-grow overflow-y-auto scrollbar-thin scrollbar-thumb-rounded mb-4">
-                    <div id="codeEditorsContainer" class="space-y-6">
-                        <!-- 代码编辑器1 -->
-                        <div class="code-editor-item" data-editor-id="1">
-                            <label class="block font-semibold mb-2 text-gray-700">题目1代码：</label>
-                            <div class="relative">
-                                <textarea class="w-full h-64 p-3 border border-gray-300 rounded-md code-editor text-sm bg-gray-50 resize-none" placeholder="请在此编写代码..."></textarea>
-                                <div class="absolute top-2 right-2">
-                                    <span class="inline-block px-2 py-1 text-xs rounded-full bg-gray-200" id="score1">未评分</span>
-                                </div>
-                            </div>
-                        </div>
+                <p>三、能源消耗分析</p>
+                <table>
+                    <tr>
+                        <td>平均能源消耗</td>
+                        <td colspan="2"></td>
+                    </tr>
+                    <tr>
+                        <td>节能潜力</td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </table>
 
-                        <!-- 代码编辑器2 -->
-                        <div class="code-editor-item" data-editor-id="2">
-                            <label class="block font-semibold mb-2 text-gray-700">题目2代码：</label>
-                            <div class="relative">
-                                <textarea class="w-full h-64 p-3 border border-gray-300 rounded-md code-editor text-sm bg-gray-50 resize-none" placeholder="请在此编写代码..."></textarea>
-                                <div class="absolute top-2 right-2">
-                                    <span class="inline-block px-2 py-1 text-xs rounded-full bg-gray-200" id="score2">未评分</span>
-                                </div>
-                            </div>
-                        </div>
+                <h3>3. 技能要求</h3>
+                <p>(1) 能对单一智能产品数据进行全面分析并输出报告；</p>
+                <p>(2) 能根据数据结论提出优化需求；</p>
+                <p>(3) 能设计落地可行的智能解决方案。</p>
 
-                        <!-- 代码编辑器3 -->
-                        <div class="code-editor-item" data-editor-id="3">
-                            <label class="block font-semibold mb-2 text-gray-700">题目3代码：</label>
-                            <div class="relative">
-                                <textarea class="w-full h-64 p-3 border border-gray-300 rounded-md code-editor text-sm bg-gray-50 resize-none" placeholder="请在此编写代码..."></textarea>
-                                <div class="absolute top-2 right-2">
-                                    <span class="inline-block px-2 py-1 text-xs rounded-full bg-gray-200" id="score3">未评分</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <h3>4. 质量指标</h3>
+                <p>(1) 分析报告全面可靠；</p>
+                <p>(2) 优化方向合理，具备应用价值；</p>
+                <p>(3) 解决方案切实可行。</p>
 
-                <!-- 评分结果 -->
-                <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
-                    <h3 class="font-semibold mb-2 flex items-center">
-                        <i class="fa fa-bar-chart mr-2 text-primary"></i>评分结果
-                    </h3>
-                    <div class="flex justify-between items-center">
-                        <span class="text-gray-700">总分：</span>
-                        <span id="totalScore" class="text-xl font-bold text-primary">0/300</span>
-                    </div>
-                    <div class="mt-2 h-2 bg-gray-200 rounded-full overflow-hidden">
-                        <div id="scoreProgress" class="h-full bg-primary rounded-full" style="width: 0%"></div>
-                    </div>
-                    <div class="flex justify-between text-xs text-gray-500 mt-1">
-                        <span>0分</span>
-                        <span>300分</span>
-                    </div>
-                </div>
+                <h3>评分标准（总分15分）</h3>
+                <p>M1：用户环境偏好，共3分（三项环境参数各1分）</p>
+                <p>M2：系统响应时间，共3分（平均时长、两项影响因素各1分）</p>
+                <p>M3：能源消耗分析，共3分（平均能耗、两项节能潜力各1分）</p>
+                <p>M4：优化方向+解决方案，共6分（每组方向+方案各1分，共3组）</p>
             </div>
         </div>
-    </main>
 
-    <!-- 页脚 -->
-    <footer class="bg-dark text-white py-4 mt-8">
-        <div class="container mx-auto px-4 text-center text-sm">
-            <p>© 2025 智能家居环境控制模拟考试系统 | 版权所有</p>
+        <!-- 右侧：答题纸区域 -->
+        <div class="column">
+            <div class="section-title">答题区</div>
+            <div class="question-content">
+                <h3>一、用户环境偏好</h3>
+                <p>06:00 - 12:00 平均温度、湿度、光照：</p>
+                <textarea class="text-answer" id="q1"></textarea>
+                <p>13:00 - 18:00 平均温度、湿度、光照：</p>
+                <textarea class="text-answer" id="q2"></textarea>
+                <p>19:00 - 05:00 平均温度、湿度、光照：</p>
+                <textarea class="text-answer" id="q3"></textarea>
+
+                <h3>二、系统响应时间</h3>
+                <p>平均响应时间：</p>
+                <textarea class="text-answer" id="q4"></textarea>
+                <p>影响因素：</p>
+                <textarea class="text-answer" id="q5"></textarea>
+
+                <h3>三、能源消耗分析</h3>
+                <p>平均能源消耗：</p>
+                <textarea class="text-answer" id="q6"></textarea>
+                <p>节能潜力：</p>
+                <textarea class="text-answer" id="q7"></textarea>
+
+                <h3>四、优化方向及解决方案</h3>
+                <p><strong>优化方向1</strong></p>
+                <textarea class="text-answer" id="q8"></textarea>
+                <p><strong>对应解决方案1</strong></p>
+                <textarea class="text-answer" id="q9"></textarea>
+
+                <p><strong>优化方向2</strong></p>
+                <textarea class="text-answer" id="q10"></textarea>
+                <p><strong>对应解决方案2</strong></p>
+                <textarea class="text-answer" id="q11"></textarea>
+
+                <p><strong>优化方向3</strong></p>
+                <textarea class="text-answer" id="q12"></textarea>
+                <p><strong>对应解决方案3</strong></p>
+                <textarea class="text-answer" id="q13"></textarea>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-check" id="btnCheck">检查打分</button>
+                <button class="btn btn-reset" id="btnReset">重置答题</button>
+            </div>
+
+            <div class="score-result">
+                本次得分：<span id="finalScore">0</span> / 15 分
+            </div>
+            <div class="answer-comparison">
+                <div class="comparison-title">答案对比</div>
+                <div class="wrong-answer" id="wrongAnswer">无错误</div>
+                <div class="correct-answer" id="correctAnswer">无正确答案</div>
+            </div>
         </div>
-    </footer>
+    </div>
 
-    <script>
-        // 模拟数据（从提供的数据集提取）
-        const temperatures = [23.747935, 24.28686, 26.830566, 26.009478, 20.70483, 21.574779, 20.705557, 20.345901, 27.760049, 28.509589];
-        const envData = [
-            { timestamp: "2023-12-29 21:00:00", temperature: 23.747935, humidity: 54.0624, light: 511.98373, responseTime: 3.546782, energy: 1.521709 },
-            { timestamp: "2023-04-01 23:00:00", temperature: 24.28686, humidity: 50.541367, light: 439.225932, responseTime: 4.600182, energy: 0.442385 },
-            { timestamp: "2023-12-29 19:00:00", temperature: 26.830566, humidity: 61.285493, light: 732.101617, responseTime: 4.095811, energy: 0.839144 },
-            { timestamp: "2023-08-07 13:00:00", temperature: 26.009478, humidity: 65.483128, light: 286.591695, responseTime: 1.515461, energy: 0.17144 },
-            { timestamp: "2023-12-29 17:00:00", temperature: 20.70483, humidity: 30.080477, light: 166.851586, responseTime: 1.266629, energy: 0.122397 },
-            { timestamp: "2023-10-02 08:00:00", temperature: 21.574779, humidity: 68.94508, light: 429.423963, responseTime: 4.768357, energy: 1.992909 },
-            { timestamp: "2023-03-03 16:00:00", temperature: 20.705557, humidity: 43.764829, light: 406.57181, responseTime: 1.646416, energy: 1.027574 },
-            { timestamp: "2023-08-31 15:00:00", temperature: 20.345901, humidity: 45.965094, light: 208.471693, responseTime: 3.516625, energy: 0.806847 },
-            { timestamp: "2023-09-15 22:00:00", temperature: 27.760049, humidity: 44.707328, light: 869.106066, responseTime: 1.943063, energy: 0.472727 },
-            { timestamp: "2023-10-29 12:00:00", temperature: 28.509589, humidity: 63.774535, light: 701.333009, responseTime: 3.062193, energy: 1.633665 }
-        ];
-
-        // 正确答案
-        const correctAnswers = {
-            1: `function calculateTemperatureStats(temps) {
-  if (temps.length === 0) return { average: 0, max: 0, min: 0 };
-  
-  const sum = temps.reduce((acc, temp) => acc + temp, 0);
-  const average = Number((sum / temps.length).toFixed(2));
-  const max = Number(Math.max(...temps).toFixed(2));
-  const min = Number(Math.min(...temps).toFixed(2));
-  
-  return { average, max, min };
-}
-
-// 调用示例
-const result = calculateTemperatureStats(temperatures);
-console.log(result);`,
-            
-            2: `function filterHighEnergyConsumption(data) {
-  // 筛选能源消耗大于1.5的记录
-  const filtered = data.filter(item => item.energy > 1.5);
-  
-  // 按能源消耗降序排序
-  filtered.sort((a, b) => b.energy - a.energy);
-  
-  return filtered;
-}
-
-// 调用示例
-const highEnergyRecords = filterHighEnergyConsumption(envData);
-console.log(highEnergyRecords);`,
-            
-            3: `function classifyResponseTimes(data) {
-  const result = {
-    fast: 0,    // < 2秒
-    medium: 0,  // 2-4秒
-    slow: 0     // > 4秒
-  };
-  
-  data.forEach(item => {
-    if (item.responseTime < 2) {
-      result.fast++;
-    } else if (item.responseTime <= 4) {
-      result.medium++;
-    } else {
-      result.slow++;
+<script>
+    // 模糊匹配规则
+    function fuzzyMatch(user, standard) {
+        if (!user) return false;
+        let u = user.trim().toLowerCase().replace(/\s+/g, '');
+        let s = standard.trim().toLowerCase().replace(/\s+/g, '');
+        return u.includes(s) || s.includes(u);
     }
-  });
-  
-  return result;
-}
 
-// 调用示例
-const responseTimeStats = classifyResponseTimes(envData);
-console.log(responseTimeStats);`
-        };
+    // 标准答案
+    const standard = {
+        q1: "适宜温度、中等湿度、自然光充足",
+        q2: "偏高温度、偏低湿度、光照较强",
+        q3: "偏低温度、偏高湿度、光照较弱",
+        q4: "2.3秒",
+        q5: "网络延迟、传感器信号干扰",
+        q6: "日均0.98度",
+        q7: "闲时断电、智能调低负载",
+        q8: "分时段环境参数自适应调节",
+        q9: "根据时段自动匹配用户偏好的温湿度与光照",
+        q10: "优化系统通信与抗干扰能力",
+        q11: "升级通信模块，屏蔽传感器外部干扰",
+        q12: "精细化能耗管控",
+        q13: "设置闲时节能模式，动态降低设备负载"
+    };
 
-        // 初始化页面
-        document.addEventListener('DOMContentLoaded', function() {
-            // 填充正确答案到页面
-            for (let i = 1; i <= 3; i++) {
-                document.getElementById(`correctAnswer${i}`).textContent = correctAnswers[i];
+    const allQ = ["q1","q2","q3","q4","q5","q6","q7","q8","q9","q10","q11","q12","q13"];
+
+    // 打分逻辑
+    document.getElementById('btnCheck').onclick = function(){
+        let total = 0;
+        let wrongList = [];
+        let rightList = [];
+
+        // M1 用户环境偏好 3分
+        let m1 = 0;
+        if(fuzzyMatch(document.getElementById("q1").value, standard.q1)){ m1 +=1; rightList.push("✅ M1 时段1环境偏好 +1分"); }
+        else{ wrongList.push(`❌ M1 时段1标准答案：${standard.q1}`); }
+        if(fuzzyMatch(document.getElementById("q2").value, standard.q2)){ m1 +=1; rightList.push("✅ M1 时段2环境偏好 +1分"); }
+        else{ wrongList.push(`❌ M1 时段2标准答案：${standard.q2}`); }
+        if(fuzzyMatch(document.getElementById("q3").value, standard.q3)){ m1 +=1; rightList.push("✅ M1 时段3环境偏好 +1分"); }
+        else{ wrongList.push(`❌ M1 时段3标准答案：${standard.q3}`); }
+        total += m1;
+
+        // M2 系统响应时间 3分
+        let m2 = 0;
+        if(fuzzyMatch(document.getElementById("q4").value, standard.q4)){ m2 +=1; rightList.push("✅ M2 平均响应时间 +1分"); }
+        else{ wrongList.push(`❌ M2 平均响应时间标准答案：${standard.q4}`); }
+        if(fuzzyMatch(document.getElementById("q5").value, standard.q5)){ m2 +=2; rightList.push("✅ M2 影响因素 +2分"); }
+        else{ wrongList.push(`❌ M2 影响因素标准答案：${standard.q5}`); }
+        total += m2;
+
+        // M3 能源消耗分析 3分
+        let m3 = 0;
+        if(fuzzyMatch(document.getElementById("q6").value, standard.q6)){ m3 +=1; rightList.push("✅ M3 平均能源消耗 +1分"); }
+        else{ wrongList.push(`❌ M3 平均能源消耗标准答案：${standard.q6}`); }
+        if(fuzzyMatch(document.getElementById("q7").value, standard.q7)){ m3 +=2; rightList.push("✅ M3 节能潜力 +2分"); }
+        else{ wrongList.push(`❌ M3 节能潜力标准答案：${standard.q7}`); }
+        total += m3;
+
+        // M4 优化方向+解决方案 6分
+        let m4 = 0;
+        if(fuzzyMatch(document.getElementById("q8").value, standard.q8)){ m4 +=1; rightList.push("✅ M4 优化方向1 +1分"); }
+        else{ wrongList.push(`❌ M4 优化方向1：${standard.q8}`); }
+        if(fuzzyMatch(document.getElementById("q9").value, standard.q9)){ m4 +=1; rightList.push("✅ M4 解决方案1 +1分"); }
+        else{ wrongList.push(`❌ M4 解决方案1：${standard.q9}`); }
+        if(fuzzyMatch(document.getElementById("q10").value, standard.q10)){ m4 +=1; rightList.push("✅ M4 优化方向2 +1分"); }
+        else{ wrongList.push(`❌ M4 优化方向2：${standard.q10}`); }
+        if(fuzzyMatch(document.getElementById("q11").value, standard.q11)){ m4 +=1; rightList.push("✅ M4 解决方案2 +1分"); }
+        else{ wrongList.push(`❌ M4 解决方案2：${standard.q11}`); }
+        if(fuzzyMatch(document.getElementById("q12").value, standard.q12)){ m4 +=1; rightList.push("✅ M4 优化方向3 +1分"); }
+        else{ wrongList.push(`❌ M4 优化方向3：${standard.q12}`); }
+        if(fuzzyMatch(document.getElementById("q13").value, standard.q13)){ m4 +=1; rightList.push("✅ M4 解决方案3 +1分"); }
+        else{ wrongList.push(`❌ M4 解决方案3：${standard.q13}`); }
+        total += m4;
+
+        total = Math.min(total, 15);
+        document.getElementById('finalScore').innerText = total;
+        document.querySelector('.score-result').style.display = 'block';
+        document.querySelector('.answer-comparison').style.display = 'block';
+        document.getElementById('wrongAnswer').innerHTML = wrongList.join('<br>') || '无错误';
+        document.getElementById('correctAnswer').innerHTML = rightList.join('<br>') || '全部正确';
+    };
+
+    // 重置
+    document.getElementById('btnReset').onclick = function(){
+        allQ.forEach(id => document.getElementById(id).value = '');
+        document.querySelector('.score-result').style.display = 'none';
+        document.querySelector('.answer-comparison').style.display = 'none';
+    };
+
+    // 分数监听脚本
+    (function(){
+      var key = location.pathname.split('/').pop() || location.href.split('/').pop();
+      var ids = ['finalScore','scoreValue','scoreText','totalScore','scoreResult'];
+      function extractScore(el, id) {
+        var t = el.textContent || el.innerText || '';
+        if (id === 'scoreText' || id === 'totalScore') { var m = t.match(/^(\d+)/); return m ? parseInt(m[1]) : null; }
+        var n = parseFloat(t);
+        return (!isNaN(n) && n > 0) ? n : null;
+      }
+      function observe() {
+        ids.forEach(function(id){
+          var el = document.getElementById(id);
+          if (!el) return;
+          new MutationObserver(function(){
+            var s = extractScore(el, id);
+            if (s !== null && s > 0) {
+              var scores = JSON.parse(localStorage.getItem('qScores')||'{}');
+              scores[key] = s;
+              localStorage.setItem('qScores', JSON.stringify(scores));
             }
-
-            // 返回按钮
-            document.getElementById('backBtn').addEventListener('click', function() {
-                window.location.href = 'index.html';
-            });
-
-            // 重置按钮
-            document.getElementById('resetBtn').addEventListener('click', function() {
-                // 清空所有代码编辑器
-                document.querySelectorAll('textarea').forEach(textarea => {
-                    textarea.value = '';
-                });
-
-                // 重置评分状态
-                document.querySelectorAll('[id^="score"]').forEach(scoreEl => {
-                    scoreEl.textContent = '未评分';
-                    scoreEl.className = 'inline-block px-2 py-1 text-xs rounded-full bg-gray-200';
-                });
-
-                // 隐藏所有答案反馈
-                document.querySelectorAll('.answer-feedback').forEach(feedback => {
-                    feedback.classList.add('hidden');
-                });
-
-                // 重置总分
-                document.getElementById('totalScore').textContent = '0/300';
-                document.getElementById('scoreProgress').style.width = '0%';
-            });
-
-            // 检查答案按钮
-            document.getElementById('checkBtn').addEventListener('click', function() {
-                let totalScore = 0;
-
-                // 检查每道题
-                for (let questionId = 1; questionId <= 3; questionId++) {
-                    const userCode = document.querySelector(`.code-editor-item[data-editor-id="${questionId}"] textarea`).value.trim();
-                    const scoreEl = document.getElementById(`score${questionId}`);
-                    const correctAnswer = correctAnswers[questionId];
-                    const feedbackContainer = document.querySelector(`.question-item[data-question-id="${questionId}"] .answer-feedback.incorrect`);
-                    const correctFeedback = document.querySelector(`.question-item[data-question-id="${questionId}"] .answer-feedback:not(.incorrect)`);
-
-                    // 简单的代码验证（实际应用中应该使用更复杂的代码执行和结果验证）
-                    let isCorrect = false;
-                    try {
-                        // 这里只是简单的代码相似度检查，实际应用中需要执行代码并验证结果
-                        const userCodeSimplified = simplifyCode(userCode);
-                        const correctCodeSimplified = simplifyCode(correctAnswer);
-                        
-                        // 检查核心逻辑是否正确（这里使用简单的字符串匹配，实际应执行代码验证结果）
-                        if (questionId === 1) {
-                            isCorrect = checkTemperatureFunction(userCode);
-                        } else if (questionId === 2) {
-                            isCorrect = checkEnergyFilterFunction(userCode);
-                        } else if (questionId === 3) {
-                            isCorrect = checkResponseTimeFunction(userCode);
-                        }
-                    } catch (e) {
-                        isCorrect = false;
-                    }
-
-                    // 更新评分和反馈
-                    if (isCorrect) {
-                        scoreEl.textContent = '100分';
-                        scoreEl.className = 'inline-block px-2 py-1 text-xs rounded-full bg-green-100 text-green-800';
-                        correctFeedback.classList.remove('hidden');
-                        feedbackContainer.classList.add('hidden');
-                        totalScore += 100;
-                    } else {
-                        scoreEl.textContent = '0分';
-                        scoreEl.className = 'inline-block px-2 py-1 text-xs rounded-full bg-red-100 text-red-800';
-                        correctFeedback.classList.add('hidden');
-                        feedbackContainer.classList.remove('hidden');
-                    }
-                }
-
-                // 更新总分和进度条
-                document.getElementById('totalScore').textContent = `${totalScore}/300`;
-                document.getElementById('scoreProgress').style.width = `${(totalScore / 3)}%`;
-            });
+          }).observe(el, {childList:true, characterData:true, subtree:true});
         });
-
-        // 辅助函数：简化代码（去除空格、换行、注释）
-        function simplifyCode(code) {
-            return code
-                .replace(/\/\/.*/g, '') // 去除单行注释
-                .replace(/\/\*[\s\S]*?\*\//g, '') // 去除多行注释
-                .replace(/\s+/g, '') // 去除所有空格
-                .toLowerCase(); // 转为小写
-        }
-
-        // 验证题目1代码
-        function checkTemperatureFunction(userCode) {
-            try {
-                // 创建一个沙箱环境执行用户代码
-                const sandbox = { temperatures, console: { log: () => {} } };
-                const userCodeWithReturn = `(function() { ${userCode}; return calculateTemperatureStats ? calculateTemperatureStats(temperatures) : null; })()`;
-                const userResult = eval.call(sandbox, userCodeWithReturn);
-
-                // 计算正确结果
-                const sum = temperatures.reduce((acc, temp) => acc + temp, 0);
-                const correctAverage = Number((sum / temperatures.length).toFixed(2));
-                const correctMax = Number(Math.max(...temperatures).toFixed(2));
-                const correctMin = Number(Math.min(...temperatures).toFixed(2));
-
-                // 验证结果
-                return userResult && 
-                       userResult.average === correctAverage && 
-                       userResult.max === correctMax && 
-                       userResult.min === correctMin;
-            } catch (e) {
-                return false;
-            }
-        }
-
-        // 验证题目2代码
-        function checkEnergyFilterFunction(userCode) {
-            try {
-                // 创建一个沙箱环境执行用户代码
-                const sandbox = { envData, console: { log: () => {} } };
-                const userCodeWithReturn = `(function() { ${userCode}; return filterHighEnergyConsumption ? filterHighEnergyConsumption(envData) : null; })()`;
-                const userResult = eval.call(sandbox, userCodeWithReturn);
-
-                // 计算正确结果
-                const correctFiltered = envData.filter(item => item.energy > 1.5);
-                const correctResult = [...correctFiltered].sort((a, b) => b.energy - a.energy);
-
-                // 验证结果
-                if (!Array.isArray(userResult) || userResult.length !== correctResult.length) {
-                    return false;
-                }
-
-                // 检查排序是否正确
-                for (let i = 0; i < correctResult.length; i++) {
-                    if (userResult[i].energy !== correctResult[i].energy) {
-                        return false;
-                    }
-                }
-
-                return true;
-            } catch (e) {
-                return false;
-            }
-        }
-
-        // 验证题目3代码
-        function checkResponseTimeFunction(userCode) {
-            try {
-                // 创建一个沙箱环境执行用户代码
-                const sandbox = { envData, console: { log: () => {} } };
-                const userCodeWithReturn = `(function() { ${userCode}; return classifyResponseTimes ? classifyResponseTimes(envData) : null; })()`;
-                const userResult = eval.call(sandbox, userCodeWithReturn);
-
-                // 计算正确结果
-                const correctResult = { fast: 0, medium: 0, slow: 0 };
-                envData.forEach(item => {
-                    if (item.responseTime < 2) {
-                        correctResult.fast++;
-                    } else if (item.responseTime <= 4) {
-                        correctResult.medium++;
-                    } else {
-                        correctResult.slow++;
-                    }
-                });
-
-                // 验证结果
-                return userResult && 
-                       userResult.fast === correctResult.fast && 
-                       userResult.medium === correctResult.medium && 
-                       userResult.slow === correctResult.slow;
-            } catch (e) {
-                return false;
-            }
-        }
-    </script>
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', observe);
+      else observe();
+    })();
+</script>
+<script src="score-tracker.js"></script>
 </body>
 </html>

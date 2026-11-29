@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -185,9 +185,9 @@
         }
     </style>
 </head>
-<body>
+<body><script>if(!sessionStorage.getItem("ai_trainer_auth"))location.replace("login.html?from="+encodeURIComponent(location.href));</script>
     <div class="exam-header">
-        <button class="back-btn" onclick="location.href='index.html'">← 返回</button>
+        <button class="back-btn" onclick="window.parent.postMessage('backToIndex','*')">← 返回</button>
         人工智能训练师（三级）操作技能考核 - 3.2.2 手写数字识别系统交互流程设计
     </div>
     <div class="container">
@@ -239,16 +239,16 @@ ort_session = <input type="text" class="blank" id="b1">
 image = <input type="text" class="blank" id="b2">('L')  # 转为灰度图
 
 # 图像预处理 
-image = <input type="text" class="blank" id="b3">  # 调整大小28×28  2分
-image_array = <input type="text" class="blank" id="b4">  # 转numpy数组 2分
-image_array = <input type="text" class="blank" id="b5">  # 添加batch维度 2分
-image_array = <input type="text" class="blank" id="b6">  # 添加通道维度 2分
+image = <input type="text" class="blank" id="b3">((28, 28))  # 调整大小28×28  2分
+image_array = <input type="text" class="blank" id="b4">, dtype=np.float32)  # 转numpy数组 2分
+image_array = <input type="text" class="blank" id="b5">, axis=0)  # 添加batch维度 2分
+image_array = <input type="text" class="blank" id="b6">, axis=0)  # 添加通道维度 2分
 
 # 返回模型输入列表 2分
-ort_inputs = {<input type="text" class="blank" id="b7">: image_array}
+ort_inputs = {<input type="text" class="blank" id="b7">()[0].name: image_array}
 
 # 执行预测 2分
-ort_outs = <input type="text" class="blank" id="b8">
+ort_outs = <input type="text" class="blank" id="b8">(None, ort_inputs)
 
 # 获取预测结果 2分
 predicted_class = <input type="text" class="blank" id="b9">
@@ -292,12 +292,12 @@ print(f"Predicted class: {predicted_class}")
     const scoring = [
         { id:"b1", ans:"onnxruntime.InferenceSession('mnist.onnx')", score:2 },
         { id:"b2", ans:"Image.open('img_test.png').convert", score:2 },
-        { id:"b3", ans:"image.resize((28,28))", score:2 },
-        { id:"b4", ans:"np.array(image, dtype=np.float32)", score:2 },
-        { id:"b5", ans:"np.expand_dims(image_array, axis=0)", score:2 },
-        { id:"b6", ans:"np.expand_dims(image_array, axis=0)", score:2 },
-        { id:"b7", ans:"ort_session.get_inputs()[0].name", score:2 },
-        { id:"b8", ans:"ort_session.run(None, ort_inputs)", score:2 },
+        { id:"b3", ans:"image.resize", score:2 },
+        { id:"b4", ans:"np.array(image", score:2 },
+        { id:"b5", ans:"np.expand_dims(image_array", score:2 },
+        { id:"b6", ans:"np.expand_dims(image_array", score:2 },
+        { id:"b7", ans:"ort_session.get_inputs", score:2 },
+        { id:"b8", ans:"ort_session.run", score:2 },
         { id:"b9", ans:"np.argmax(ort_outs[0])", score:2 },
     ];
 
@@ -343,5 +343,33 @@ print(f"Predicted class: {predicted_class}")
         document.getElementById('answerComparison').style.display = 'none';
     };
 </script>
+<script>
+(function(){
+  var key = location.pathname.split('/').pop() || location.href.split('/').pop();
+  var ids = ['finalScore','scoreValue','scoreText','totalScore','scoreResult'];
+  function extractScore(el, id) {
+    var t = el.textContent || el.innerText || '';
+    if (id === 'scoreText' || id === 'totalScore') { var m = t.match(/^(\d+)/); return m ? parseInt(m[1]) : null; }
+    var n = parseFloat(t); return (!isNaN(n) && n > 0) ? n : null;
+  }
+  function observe() {
+    ids.forEach(function(id){
+      var el = document.getElementById(id);
+      if (!el) return;
+      new MutationObserver(function(){
+        var s = extractScore(el, id);
+        if (s !== null && s > 0) {
+          var scores = JSON.parse(localStorage.getItem('qScores')||'{}');
+          scores[key] = s;
+          localStorage.setItem('qScores', JSON.stringify(scores));
+        }
+      }).observe(el, {childList:true, characterData:true, subtree:true});
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', observe);
+  else observe();
+})();
+</script>
+<script src="score-tracker.js"></script>
 </body>
 </html>

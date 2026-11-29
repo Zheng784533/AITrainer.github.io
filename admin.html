@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>账号管理 — 管理员</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", sans-serif; }
+        body { background: #f0f4f8; padding: 30px; }
+        .container { max-width: 680px; margin: 0 auto; }
+        h2 { color: #0066cc; margin-bottom: 6px; font-size: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+        th { background: #0066cc; color: #fff; padding: 8px 10px; font-size: 13px; text-align: left; }
+        td { padding: 4px; border-bottom: 1px solid #eee; }
+        .u { padding: 7px 10px; font-size: 14px; color: #333; width: 120px; }
+        .pw {
+            width: 100%; padding: 6px 10px; border: 0.5px solid #d0d0d0;
+            border-radius: 3px; font-size: 14px; outline: none;
+        }
+        #status { font-size: 13px; color: #0066cc; min-height: 20px; margin-bottom: 8px; }
+        pre { background: #1e1e1e; color: #d4d4d4; padding: 16px; border-radius: 4px; font-size: 13px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; min-height: 60px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>账号管理</h2>
+    <table>
+        <thead><tr><th>账号</th><th>密码</th></tr></thead>
+        <tbody id="tbody"></tbody>
+    </table>
+    <div id="status"></div>
+</div>
+<script>
+if (sessionStorage.getItem('ai_trainer_auth') !== '1' || sessionStorage.getItem('ai_trainer_user') !== 'AItrainer') {
+    location.href = 'login.html';
+}
+
+const SALT = 'AItrainer_salt_2026';
+const USERS = ['AItrainer','user01','user02','user03','user04','user05','user06','user07','user08','user09','user10','user11','user12','user13','user14','user15','user16','user17','user18','user19','user20','user21','user22','user23','user24','user25','user26','user27','user28','user29','user30','user31','user32','user33','user34','user35','user36','user37','user38','user39','user40'];
+const ORIG = {'AItrainer':'520175fb19cb45b4099017e149d00c45027574ef0f8bd59e1a854d075050fb55','user01':'4d88148d2d694351411af76ec1ff89fc0f4b4e9dd805c2447e4e5235e5c02ccb','user02':'0a052fe20de0fed12ef3f966aa7b5f26bd6321c9d2384c5093baa4c0a4e82666','user03':'bbb30964289da02ebc0fe7ec8869bcace5a7a9a8778925b87b23ad81db9b43f7','user04':'115a023a3959dea3b8d9d9f1f77705d62983074ea002b47a8a46aeae5adbedd9','user05':'908bc750e1eeeb5c50fde95243d2813193c190e1c7445d90ff3c152366cca005','user06':'ae885d5223519e737f52f6a9713bce830457dba5964fed663bd0c32d0d1e0622','user07':'66f5de1dfecec7a2c9e7d9a05d010a0eea909d5d33b0a5e8f6545642c47d5294','user08':'dc0f1ec56b7d01f98c2527cf8aa246cea44b3d15c6b62a638b676f15877e5f9c','user09':'081e7b28d7b1331b2689d082e3db37f678c8c3c610bc432d5a40450cbe0c3de3','user10':'a3c05ee16efdd955ef15941cce10dea56485516de27d979885bc045b826bb035','user11':'69aa3b038b9c0da5a01f9efed1edd5b9d18af04ee963d0489cb600ba32595322','user12':'befba16d5f13addad98db701feed0f84cdd1ff4ecacb6b7dc5761b8d99b2246b','user13':'49232d4e9a3a95485ef5a3839913a5bdf4875fac2f5d0a11c62324088f50ec5c','user14':'c6a17332c008b28c87ef4bc7edd10ae196c4f8d066248be16e73553f342229bf','user15':'0efe104bce48413edf1ffbb34597de5e2bd582fee380505973fada4f4f3c854c','user16':'819086f13dbb7e883dca9f51653fe995085c2b3d6ce30f7d94b1d5cc15c8fe43','user17':'6de41deac80349ee698c6cc16bbfe7503620af2535d127cffb0444f21b7546e1','user18':'d14d0e82a6a70d58973a36a72f800945f1cc2c8204cf7ed5f104ff0123edf111','user19':'0e0ca2868684af197b990f1a245497cdc141e8d616f151e3de41a40c15b61a80','user20':'25413564e635889923c3752c9a67f238840b2609228e0164d54ec78511c1ad0e','user21':'f1dd47daac70c4004bc0d0fed32fcf3ba83ec15f5909971d583bf273ca241094','user22':'3e165e5742f26fb90b4b22a23653c3fe908662e20261d7358d24c336c6594265','user23':'d8bf383d685959186a013de3e15f5f921b25c76cec6d6921777c49288b4b5838','user24':'d78a70eece6acdf5802584f13d44c1146e10c59f72a4de18806d9ad5751e12cd','user25':'1ec4e5cf8f62a4ae80b8651a224f2852085c1dc4b902abe45808a0bff4737f85','user26':'46c07615085872afe5fc351ef6057cbc4de23b80dc6d89b2f257371c8ef4fdad','user27':'d06b126170167be70f64a998a117761d1210e282cab4d5f998f1229ac0867664','user28':'59df787264e060e36c6e21597bc8d14614ae62794612f48694f39047d9164306','user29':'bfaf03555c7c81f0dd8186633b17125d434186e8e06b6d30d75a40f2468f9cd7','user30':'e57b126456684bdc3a15f86a6a1248e975fd8099f70872a97217810b416f2b1f','user31':'23102a8436eb5fe5ba22d4ca30134b62dc5bf84585b330f255254a1eec4c647c','user32':'6f7117dd7e4be6c6f8b51d6fc82bc5e140e0563636b1cbf5c6da0a967b72e9f8','user33':'30a73d79e687b8776e28e31f6e98b32a506da1e2858673ad29ccb6fe74b6338e','user34':'a68157ff702596dc7ec045c744dea9a880f1a06f7dec5c3730d90c7acd563beb','user35':'ac015f7c338290d82bb56b4ea72b7dc1e5f651ec2d35b61623c4b5d6a0854a1c','user36':'1f7710a6bc5c037f9c1fe0eb31ec725479cab964dd35488f26899abb8924fbcf','user37':'6e47f19846caba62cd4fa50caefa203bf2bb466b1cdd5e5fde5c255ecd9dd2bd','user38':'8a78f7967727e2eac058ddff9c16de28e67334a39427b36f6740463d6c18e55e','user39':'355569f5f866b0eeffb33c4beadcfb11e5ee7cce3bf16c17816fda1791ef9c66','user40':'933e559483dd2f752290148f0b1f9fc35928197fccb6ad85295b8518abbd5623'};
+const LS_KEY = 'ai_trainer_admin_pw';
+
+function loadSaved() {
+    try { return JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch { return {}; }
+}
+
+const saved = loadSaved();
+const tbody = document.getElementById('tbody');
+USERS.forEach(u => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="u">${u}</td><td class="pw">${saved[u] ?? u}</td>`;
+    tbody.appendChild(tr);
+});
+
+async function deriveKey(pw) {
+    const enc = new TextEncoder();
+    const km = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits(
+        { name: 'PBKDF2', salt: enc.encode(SALT), iterations: 100000, hash: 'SHA-256' }, km, 256
+    );
+    return [...new Uint8Array(bits)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+</script>
+</body>
+</html>

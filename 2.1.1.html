@@ -185,9 +185,9 @@
         }
     </style>
 </head>
-<body>
+<body><script>if(!sessionStorage.getItem("ai_trainer_auth"))location.replace("login.html?from="+encodeURIComponent(location.href));</script>
     <div class="exam-header">
-        <button class="back-btn" onclick="location.href='index.html'">← 返回</button>
+        <button class="back-btn" onclick="window.parent.postMessage('backToIndex','*')">← 返回</button>
         人工智能训练师（三级）操作技能考核 - 2.1.1 智慧交通中燃油效率模型的数据清洗和标注流程设计
     </div>
     <div class="container">
@@ -362,5 +362,6 @@ print("\n清洗后的数据已保存到 2.1.1_cleaned_data.csv")
         document.getElementById('answerComparison').style.display = 'none';
     };
 </script>
+<script src="score-tracker.js"></script>
 </body>
 </html>

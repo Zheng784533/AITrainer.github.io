@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>智能手环数据分析答题</title>
+    <title>人工智能训练师（三级）操作技能考核 - 3.1.3 智能健康手环的数据分析与优化</title>
     <style>
         * {
             margin: 0;
@@ -32,7 +32,6 @@
             justify-content: space-between;
             align-items: center;
         }
-
         .back-btn {
             background: #fff;
             color: #2c5282;
@@ -53,18 +52,20 @@
             overflow: hidden;
         }
         
-        /* 左右分栏 */
         .column {
             flex: 1;
             padding: 20px;
             border-right: 1px solid #e2e8f0;
-            height: calc(100vh - 120px);
-            min-height: 600px;
             overflow-y: auto;
+            max-height: 85vh;
         }
         
         .column:last-child {
             border-right: none;
+        }
+
+        .column:nth-child(1) {
+            flex: 1.1;
         }
         
         .section-title {
@@ -81,58 +82,23 @@
             line-height: 1.8;
             margin-bottom: 20px;
         }
-
-        .question-block {
-            margin-bottom: 20px;
-        }
-
-        .question-block h3 {
-            font-size: 15px;
-            color: #2c5282;
-            margin: 12px 0 8px;
-        }
-
-        .question-block p {
-            margin: 6px 0;
-        }
-
-        .question-block ul {
-            margin: 8px 0 8px 20px;
-        }
-        
-        /* 答题区样式 */
-        .answer-item {
-            margin-bottom: 20px;
-        }
-
-        .answer-label {
-            font-size: 14px;
-            color: #2d3748;
-            margin-bottom: 8px;
-            display: block;
-        }
-
-        .answer-input {
+        .text-answer {
             width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #e2e8f0;
-            border-radius: 4px;
-            font-size: 14px;
-            outline: none;
-            transition: border 0.3s;
-        }
-
-        .answer-input:focus {
-            border-color: #3182ce;
-        }
-
-        textarea.answer-input {
-            min-height: 80px;
+            height: 80px;
+            margin: 8px 0;
+            padding: 8px;
+            border: 1px solid #ddd;
+            font-size: 13px;
             resize: vertical;
-            line-height: 1.6;
+        }
+        .input-answer {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            font-size: 13px;
         }
         
-        /* 按钮组 */
         .btn-group {
             display: flex;
             gap: 10px;
@@ -155,20 +121,11 @@
             color: #fff;
         }
         
-        .btn-check:hover {
-            background: #2c5282;
-        }
-        
         .btn-reset {
             background: #e53e3e;
             color: #fff;
         }
-
-        .btn-reset:hover {
-            background: #c53030;
-        }
         
-        /* 结果展示 */
         .score-result {
             margin-top: 20px;
             padding: 15px;
@@ -188,6 +145,7 @@
             border: 1px solid #fc8181;
             border-radius: 4px;
             display: none;
+            min-height: 120px;
         }
         
         .comparison-title {
@@ -196,259 +154,233 @@
             color: #c53030;
         }
         
-        .compare-item {
+        .correct-answer, .wrong-answer {
             margin-bottom: 10px;
             padding: 8px;
             border-radius: 4px;
             line-height: 1.8;
+            min-height: 40px;
         }
         
-        .wrong-text {
-            color: #e53e3e;
+        .correct-answer {
+            background: #e6f9f0;
+            border-left: 4px solid #38a169;
         }
         
-        .right-text {
-            color: #38a169;
+        .wrong-answer {
+            background: #fee;
+            border-left: 4px solid #e53e3e;
         }
     </style>
 </head>
 <body>
+<script>if(!sessionStorage.getItem("ai_trainer_auth"))location.replace("login.html?from="+encodeURIComponent(location.href));</script>
     <div class="exam-header">
-        <button class="back-btn" onclick="location.href='index.html'">← 返回</button>
-        智能手环数据分析 - 答题评分系统
+        <button class="back-btn" onclick="window.parent.postMessage('backToIndex','*')">← 返回</button>
+        人工智能训练师（三级）操作技能考核 - 3.1.3 智能健康手环的数据分析与优化
     </div>
-
     <div class="container">
-        <!-- 左侧题目栏（已更新为你提供的完整试题，右侧答题区完全未改动） -->
-        <div class="column" style="flex: 1.1;">
+        <!-- 左侧：试题区域 -->
+        <div class="column">
             <div class="section-title">考试题目</div>
             <div class="question-content">
-                <div class="question-block">
-                    <p><strong>试题代码：</strong>3.1.3</p>
-                    <p><strong>试题名称：</strong>智能健康手环的数据分析与优化</p>
-                </div>
+                <p><strong>准考证号：</strong>__________</p>
+                <p><strong>试题代码：</strong>3.1.3</p>
+                <p><strong>试题名称：</strong>智能健康手环的数据分析与优化</p>
+                <p><strong>考核时间：</strong>20min</p>
 
-                <div class="question-block">
-                    <h3>场地设备要求</h3>
-                    <p>(1) 人工智能训练师主机 1 台；</p>
-                    <p>(2) Python 编译环境；</p>
-                    <p>(3) 智能健康手环数据集。</p>
-                </div>
+                <h3>1. 场地设备要求</h3>
+                <p>(1) 人工智能训练师主机 1 台；</p>
+                <p>(2) Python 编译环境；</p>
+                <p>(3) 智能健康手环数据集。</p>
 
-                <div class="question-block">
-                    <p><strong>考核时间：</strong>20min</p>
-                </div>
+                <h3>2. 工作任务</h3>
+                <p>智能健康手环作为个人健康管理的重要工具，能够追踪用户运动量、心率、睡眠质量等指标，帮助用户监测与改善生活习惯。依托数据集完成以下任务：</p>
+                <p>(1) 从<strong>用户活动模式、健康指标关注度、数据同步性能</strong>三个维度完成数据分析，报告保存为 3.1.3-1.docx。</p>
+                <ul>
+                    <li>用户活动模式：分析一周不同时段活动水平，识别高峰、低谷时段；</li>
+                    <li>健康指标关注度：区分高频查看、低频查看的健康指标；</li>
+                    <li>数据同步性能：计算平均传输延迟，分析影响同步速度的因素。</li>
+                </ul>
+                <p>(2) 结合分析结论，提出<strong>3个优化方向及对应解决方案</strong>，文档保存为 3.1.3-2.docx。</p>
+                <p>所有文件统一存放至桌面“准考证号+身份证号后六位”考生文件夹。</p>
 
-                <div class="question-block">
-                    <h3>工作任务</h3>
-                    <p>智能健康手环作为个人健康管理的重要工具，已经广泛应用于日常生活中。它们能够追踪用户的运动量、心率、睡眠质量等健康指标，通过与智能手机的应用程序同步，帮助用户监测和改善生活习惯。随着生物传感技术和机器学习算法的发展，智能手环的数据分析能力不断提升，但在市场竞争中，制造商需要通过精细化的数据分析来优化产品，提升用户满意度。数据分析在此过程中至关重要。通过分析用户的行为数据，企业可以了解用户对不同健康监测功能的偏好，发现使用模式和可能的改进点。例如，分析用户在什么时间段最活跃、哪些健康指标最常被关注、以及数据同步的效率问题，有助于制定精准的产品改进策略。</p>
-                    
-                    <p style="margin-top:12px">(1) 你作为人工智能训练师，根据给定的数据集（智能健康手环数据集.xlsx），从以下三方面：</p>
-                    <ul>
-                        <li>用户活动模式：分析用户在一周内不同时间段的活动水平，识别高峰时段和低谷时段。</li>
-                        <li>健康指标关注度：识别哪些健康指标（如步数、心率、睡眠时长）最受用户关注，哪些较少被查看。</li>
-                        <li>数据同步性能：评估手环与手机应用之间数据传输的平均延迟，找出影响同步传输速度的因素。</li>
-                    </ul>
-                    <p>给出一份在用户活动模式、健康指标关注度和数据同步性能方面的分析报告。</p>
+                <h3>3. 技能要求</h3>
+                <p>(1) 能对单一智能产品数据进行全面分析并输出报告；</p>
+                <p>(2) 能根据数据结论提出合理优化需求；</p>
+                <p>(3) 能设计落地可行的智能解决方案。</p>
 
-                    <p style="margin-top:12px">(2) 为了增强产品功能和用户体验，给出智能健康手环产品的2个优化方向和对应的解决方案。</p>
-                    <p>以上答题保存在3.1.3.xlsx。</p>
-                </div>
+                <h3>4. 质量指标</h3>
+                <p>(1) 分析报告全面、数据结论可靠；</p>
+                <p>(2) 优化方向合理，具备实际应用价值；</p>
+                <p>(3) 解决方案内容详实、切实可行。</p>
 
-                <div class="question-block">
-                    <h3>技能要求</h3>
-                    <p>(1) 能对单一智能产品使用的数据进行全面分析，输出分析报告；</p>
-                    <p>(2) 能对单一智能产品提出优化需求；</p>
-                    <p>(3) 能为单一智能产品的应用设计智能解决方案。</p>
-                </div>
-
-                <div class="question-block">
-                    <h3>质量指标</h3>
-                    <p>(1) 分析报告全面可靠；</p>
-                    <p>(2) 优化方向合理，具有良好应用价值；</p>
-                    <p>(3) 解决方案切实可行。</p>
-                </div>
-
-                <div class="question-block" style="margin-top:30px; border-top:2px solid #e2e8f0; padding-top:20px;">
-                    <p><strong>（对应右侧答题区的具体填空题目）</strong></p>
-                    <div class="question-item">（1）分析报告</div>
-                    <div class="question-item">一、用户活动模式：</div>
-                    <div class="question-item">早晨（06:00-08:00）时间段，用户的平均步数：__________</div>
-                    <div class="question-item">傍晚（17:00-20:00）时间段，用户的平均步数：__________</div>
-                    <div class="question-item">其余时间段的平均步数（步数为0时段不计入）：__________</div>
-                    <div class="question-item" style="margin-top:16px">二、健康指标关注度：</div>
-                    <div class="question-item">最受关注的指标：__________</div>
-                    <div class="question-item">较少关注的指标：__________、__________</div>
-                    <div class="question-item" style="margin-top:16px">三、数据同步性能：</div>
-                    <div class="question-item">平均延迟时间：__________</div>
-                    <div class="question-item">影响因素：__________、__________</div>
-                    <div class="question-item" style="margin-top:16px">（2）优化方向及解决方案（仅需回答3个优化方向和对应解决方案）</div>
-                    <div class="question-item">优化方向一：__________</div>
-                    <div class="question-item">对应解决方案：__________</div>
-                    <div class="question-item">优化方向二：__________</div>
-                    <div class="question-item">对应解决方案：__________</div>
-                    <div class="question-item">优化方向三：__________</div>
-                    <div class="question-item">对应解决方案：__________</div>
-                </div>
+                <h3>评分标准（总分15分）</h3>
+                <p>M1：用户活动模式分析，共3分（每个时段结论1分）</p>
+                <p>M2：健康指标关注度分析，共3分（每个指标1分）</p>
+                <p>M3：数据同步性能分析，共3分（延迟时间+两项影响因素各1分）</p>
+                <p>M4：优化方向+解决方案，共6分（每组方向+方案各1分）</p>
             </div>
         </div>
+        <!-- 右侧：答题区域 -->
+        <div class="column">
+            <div class="section-title">答题区</div>
+            <div class="question-content">
+                <h3>一、用户活动模式（平均步数）</h3>
+                <p>1. 早晨（06:00-08:00）平均步数：</p>
+                <input class="input-answer" id="ans1" placeholder="填写对应数值">
 
-        <!-- 右侧答题区：完全保留你之前的版本，未做任何修改 -->
-        <div class="column" style="flex: 1;">
-            <div class="section-title">二、请填写答案</div>
+                <p>2. 傍晚（17:00-20:00）平均步数：</p>
+                <input class="input-answer" id="ans2" placeholder="填写对应数值">
 
-            <!-- 答题区 -->
-            <div class="answer-item">
-                <label class="answer-label">1. 早晨平均步数</label>
-                <input type="text" class="answer-input" id="ans1">
-            </div>
-            <div class="answer-item">
-                <label class="answer-label">2. 傍晚平均步数</label>
-                <input type="text" class="answer-input" id="ans2">
-            </div>
-            <div class="answer-item">
-                <label class="answer-label">3. 其余时段平均步数</label>
-                <input type="text" class="answer-input" id="ans3">
-            </div>
-            <div class="answer-item">
-                <label class="answer-label">4. 最受关注指标</label>
-                <input type="text" class="answer-input" id="ans4">
-            </div>
-            <div class="answer-item">
-                <label class="answer-label">5. 较少关注指标1</label>
-                <input type="text" class="answer-input" id="ans5">
-            </div>
-            <div class="answer-item">
-                <label class="answer-label">6. 较少关注指标2</label>
-                <input type="text" class="answer-input" id="ans6">
-            </div>
-            <div class="answer-item">
-                <label class="answer-label">7. 平均延迟时间</label>
-                <input type="text" class="answer-input" id="ans7">
-            </div>
-            <div class="answer-item">
-                <label class="answer-label">8. 影响因素1</label>
-                <input type="text" class="answer-input" id="ans8">
-            </div>
-            <div class="answer-item">
-                <label class="answer-label">9. 影响因素2</label>
-                <input type="text" class="answer-input" id="ans9">
-            </div>
-            <div class="answer-item">
-                <label class="answer-label">10. 优化方向一</label>
-                <input type="text" class="answer-input" id="ans10">
-            </div>
-            <div class="answer-item">
-                <label class="answer-label">11. 解决方案一</label>
-                <textarea class="answer-input" id="ans11"></textarea>
-            </div>
-            <div class="answer-item">
-                <label class="answer-label">12. 优化方向二</label>
-                <input type="text" class="answer-input" id="ans12">
-            </div>
-            <div class="answer-item">
-                <label class="answer-label">13. 解决方案二</label>
-                <textarea class="answer-input" id="ans13"></textarea>
-            </div>
-            <div class="answer-item">
-                <label class="answer-label">14. 优化方向三</label>
-                <input type="text" class="answer-input" id="ans14">
-            </div>
-            <div class="answer-item">
-                <label class="answer-label">15. 解决方案三</label>
-                <textarea class="answer-input" id="ans15"></textarea>
+                <p>3. 其余时段（步数为0不计入）平均步数：</p>
+                <input class="input-answer" id="ans3" placeholder="填写对应数值">
+
+                <h3>二、健康指标关注度</h3>
+                <p>4. 最受关注的指标：</p>
+                <input class="input-answer" id="ans4">
+
+                <p>5. 较少关注指标一：</p>
+                <input class="input-answer" id="ans5">
+
+                <p>6. 较少关注指标二：</p>
+                <input class="input-answer" id="ans6">
+
+                <h3>三、数据同步性能</h3>
+                <p>7. 平均延迟时间：</p>
+                <input class="input-answer" id="ans7">
+
+                <p>8. 影响因素一：</p>
+                <input class="input-answer" id="ans8">
+
+                <p>9. 影响因素二：</p>
+                <input class="input-answer" id="ans9">
+
+                <h3>四、优化方向及解决方案（共3组）</h3>
+                <p><strong>优化方向1</strong></p>
+                <input class="input-answer" id="ans10">
+                <p><strong>对应解决方案1</strong></p>
+                <textarea class="text-answer" id="ans11"></textarea>
+
+                <p><strong>优化方向2</strong></p>
+                <input class="input-answer" id="ans12">
+                <p><strong>对应解决方案2</strong></p>
+                <textarea class="text-answer" id="ans13"></textarea>
+
+                <p><strong>优化方向3</strong></p>
+                <input class="input-answer" id="ans14">
+                <p><strong>对应解决方案3</strong></p>
+                <textarea class="text-answer" id="ans15"></textarea>
             </div>
 
-            <!-- 按钮 -->
             <div class="btn-group">
-                <button class="btn btn-check" onclick="checkScore()">检查并评分</button>
+                <button class="btn btn-check" onclick="checkScore()">检查打分</button>
                 <button class="btn btn-reset" onclick="resetAnswer()">重置答题</button>
             </div>
 
-            <!-- 评分结果 -->
             <div class="score-result" id="scoreResult">
                 本次得分：<span id="finalScore">0</span> / 15 分
             </div>
-
-            <!-- 答案对比 -->
             <div class="answer-comparison" id="answerComparison">
                 <div class="comparison-title">答案对比（错误题目）</div>
-                <div id="wrongAnswerList"></div>
+                <div class="wrong-answer" id="wrongAnswerList"></div>
             </div>
         </div>
     </div>
 
-    <script>
-        // 标准答案（完全保留你之前的版本）
-        const standardAnswers = {
-            ans1: "5068.099048",
-            ans2: "5005.6475",
-            ans3: "1101.247792",
-            ans4: "步数",
-            ans5: "睡眠时长",
-            ans6: "心率",
-            ans7: "0.697956",
-            ans8: "网络连接稳定性欠佳",
-            ans9: "手环后台程序过多",
-            ans10: "根据用户活动进行个性化设置和指导",
-            ans11: "•定制化健康计划：基于用户的个人数据和偏好，制定个性化的健康管理方案。\n•不同时段采取不同模式：早晚时段或用户通常的活跃时段设置高精度模式，活跃低的时段进入省电模式。",
-            ans12: "加强健康指标教育",
-            ans13: "•鼓励用户定期检查所有健康指标，例如心率和睡眠时长，而不仅仅是步数。",
-            ans14: "优化数据同步效率",
-            ans15: "•优化网络同步协议：检查并优化现有的数据传输协议，确保即使在网络条件不佳的情况下也能保持较快的同步速度。\n•自动调整同步策略：根据用户的使用习惯，动态调整同步频率。\n•设计有效的电源管理方案：确保数据同步时有足够的电源。"
-        };
-
-        // 检查评分（完全保留你之前的逻辑）
-        function checkScore() {
-            let totalScore = 0;
-            let fullScore = 15;
-            let wrongList = [];
-
-            for (let i = 1; i <= 15; i++) {
-                let id = "ans" + i;
-                let userVal = document.getElementById(id).value.trim();
-                let stdVal = standardAnswers[id];
-                
-                if (userVal === stdVal) {
-                    totalScore++;
-                } else {
-                    wrongList.push({
-                        index: i,
-                        user: userVal || "(空)",
-                        standard: stdVal
-                    });
-                }
-            }
-
-            document.getElementById("finalScore").textContent = totalScore;
-            document.getElementById("scoreResult").style.display = "block";
-
-            let wrongHtml = "";
-            if (wrongList.length > 0) {
-                wrongList.forEach(item => {
-                    wrongHtml += `
-                        <div class='compare-item'>
-                            <div>第 ${item.index} 题：</div>
-                            <div>你的答案：<span class='wrong-text'>${item.user}</span></div>
-                            <div>正确答案：<span class='right-text'>${item.standard}</span></div>
-                        </div>
-                    `;
-                });
-                document.getElementById("wrongAnswerList").innerHTML = wrongHtml;
-                document.getElementById("answerComparison").style.display = "block";
+<script>
+    // 标准答案（原逻辑完全保留）
+    const standardAnswers = {
+        ans1: "5068.099048",
+        ans2: "5005.6475",
+        ans3: "1101.247792",
+        ans4: "步数",
+        ans5: "睡眠时长",
+        ans6: "心率",
+        ans7: "0.697956",
+        ans8: "网络连接稳定性欠佳",
+        ans9: "手环后台程序过多",
+        ans10: "根据用户活动进行个性化设置和指导",
+        ans11: "•定制化健康计划：基于用户的个人数据和偏好，制定个性化的健康管理方案。\n•不同时段采取不同模式：早晚时段或用户通常的活跃时段设置高精度模式，活跃低的时段进入省电模式。",
+        ans12: "加强健康指标教育",
+        ans13: "•鼓励用户定期检查所有健康指标，例如心率和睡眠时长，而不仅仅是步数。",
+        ans14: "优化数据同步效率",
+        ans15: "•优化网络同步协议：检查并优化现有的数据传输协议，确保即使在网络条件不佳的情况下也能保持较快的同步速度。\n•自动调整同步策略：根据用户的使用习惯，动态调整同步频率。\n•设计有效的电源管理方案：确保数据同步时有足够的电源。"
+    };
+    // 检查评分（原评分逻辑完整保留，未做修改）
+    function checkScore() {
+        let totalScore = 0;
+        let fullScore = 15;
+        let wrongList = [];
+        for (let i = 1; i <= 15; i++) {
+            let id = "ans" + i;
+            let userVal = document.getElementById(id).value.trim();
+            let stdVal = standardAnswers[id];
+            
+            if (userVal === stdVal) {
+                totalScore++;
             } else {
-                document.getElementById("answerComparison").style.display = "none";
+                wrongList.push({
+                    index: i,
+                    user: userVal || "(空)",
+                    standard: stdVal
+                });
             }
         }
-
-        // 重置答题（完全保留你之前的逻辑）
-        function resetAnswer() {
-            for (let i = 1; i <= 15; i++) {
-                document.getElementById("ans" + i).value = "";
-            }
-            document.getElementById("scoreResult").style.display = "none";
+        document.getElementById("finalScore").textContent = totalScore;
+        document.getElementById("scoreResult").style.display = "block";
+        let wrongHtml = "";
+        if (wrongList.length > 0) {
+            wrongList.forEach(item => {
+                wrongHtml += `
+                    <div>第 ${item.index} 题：</div>
+                    <div>你的答案：<span style="color:#e53e3e">${item.user}</span></div>
+                    <div>正确答案：<span style="color:#38a169">${item.standard}</span></div>
+                    <hr style="margin:6px 0;">
+                `;
+            });
+            document.getElementById("wrongAnswerList").innerHTML = wrongHtml;
+            document.getElementById("answerComparison").style.display = "block";
+        } else {
             document.getElementById("answerComparison").style.display = "none";
         }
-    </script>
+    }
+    // 重置答题（原逻辑完整保留）
+    function resetAnswer() {
+        for (let i = 1; i <= 15; i++) {
+            document.getElementById("ans" + i).value = "";
+        }
+        document.getElementById("scoreResult").style.display = "none";
+        document.getElementById("answerComparison").style.display = "none";
+    }
+</script>
+<script>
+(function(){
+  var key = location.pathname.split('/').pop() || location.href.split('/').pop();
+  var ids = ['finalScore','scoreValue','scoreText','totalScore','scoreResult'];
+  function extractScore(el, id) {
+    var t = el.textContent || el.innerText || '';
+    if (id === 'scoreText' || id === 'totalScore') { var m = t.match(/^(\d+)/); return m ? parseInt(m[1]) : null; }
+    var n = parseFloat(t); return (!isNaN(n) && n > 0) ? n : null;
+  }
+  function observe() {
+    ids.forEach(function(id){
+      var el = document.getElementById(id);
+      if (!el) return;
+      new MutationObserver(function(){
+        var s = extractScore(el, id);
+        if (s !== null && s > 0) {
+          var scores = JSON.parse(localStorage.getItem('qScores')||'{}');
+          scores[key] = s;
+          localStorage.setItem('qScores', JSON.stringify(scores));
+        }
+      }).observe(el, {childList:true, characterData:true, subtree:true});
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', observe);
+  else observe();
+})();
+</script>
+<script src="score-tracker.js"></script>
 </body>
 </html>

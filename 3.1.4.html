@@ -1,491 +1,396 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>人工智能训练师（三级）操作技能考核</title>
+    <title>人工智能训练师（三级）操作技能考核 - 3.1.4</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
-        }
-        
-        :root {
-            --primary-color: #165DFF;
-            --primary-light: #E8F3FF;
-            --primary-dark: #0E42C7;
-            --success-color: #00B42A;
-            --success-light: #F0FFF4;
-            --danger-color: #F53F3F;
-            --danger-light: #FFF1F0;
-            --warning-color: #FF7D00;
-            --warning-light: #FFF7E8;
-            --text-primary: #1D2129;
-            --text-secondary: #4E5969;
-            --text-tertiary: #86909C;
-            --border-color: #E5E6EB;
-            --bg-color: #F7F8FA;
-            --card-bg: #FFFFFF;
-            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
-            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
-            --transition: all 0.3s ease;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
         }
         
         body {
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            line-height: 1.7;
-            padding: 20px 0;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
         }
         
         .exam-header {
-            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            background: #2c5282;
             color: #fff;
-            padding: 20px 30px;
+            padding: 15px 20px;
             text-align: center;
             font-size: 18px;
-            font-weight: 600;
-            margin: 0 auto 24px;
+            font-weight: bold;
+            margin: 20px auto;
             max-width: 1400px;
-            border-radius: 12px 12px 0 0;
+            border-radius: 8px 8px 0 0;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: var(--shadow-sm);
         }
-
         .back-btn {
-            background: rgba(255, 255, 255, 0.9);
-            color: var(--primary-color);
-            border: none;
-            padding: 8px 16px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 14px;
-            transition: var(--transition);
-        }
-        
-        .back-btn:hover {
             background: #fff;
-            transform: translateY(-2px);
-            box-shadow: 0 2px 8px rgba(22, 93, 255, 0.2);
+            color: #2c5282;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
         }
         
         .container {
             display: flex;
-            flex-wrap: wrap;
             max-width: 1400px;
-            margin: 0 auto 30px;
-            background: var(--card-bg);
-            border-radius: 0 0 12px 12px;
-            box-shadow: var(--shadow-md);
+            margin: 0 auto 20px;
+            background: #fff;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0.1);
             overflow: hidden;
         }
         
         .column {
             flex: 1;
-            padding: 30px;
-            border-right: 1px solid var(--border-color);
-            min-width: 320px;
+            padding: 20px;
+            border-right: 1px solid #e2e8f0;
+            overflow-y: auto;
+            max-height: 85vh;
         }
         
         .column:last-child {
             border-right: none;
         }
         
-        .section-title {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 20px;
-            color: var(--text-primary);
-            border-bottom: 3px solid var(--primary-light);
-            padding-bottom: 10px;
-            position: relative;
+        .column:nth-child(1) {
+            flex: 1.1;
         }
         
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -3px;
-            left: 0;
-            width: 80px;
-            height: 3px;
-            background-color: var(--primary-color);
-            border-radius: 3px;
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #2d3748;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8;
         }
         
         .question-content {
-            font-size: 15px;
+            font-size: 14px;
             line-height: 1.8;
             margin-bottom: 20px;
-            color: var(--text-secondary);
         }
-        
-        .question-content h3 {
-            color: var(--primary-color);
-            margin: 20px 0 12px;
-            font-size: 16px;
-        }
-        
-        .question-content p {
-            margin-bottom: 10px;
-        }
-        
-        .item {
-            margin-bottom: 18px;
-        }
-
-        .item label {
-            display: block;
-            font-size: 15px;
-                    font-weight: 500;
-            color: var(--text-secondary);
-            margin-bottom: 8px;
-        }
-
-        textarea {
+        .text-answer {
             width: 100%;
-            padding: 12px 14px;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            font-size: 15px;
+            height: 80px;
+            margin: 8px 0;
+            padding: 8px;
+            border: 1px solid #ddd;
+            font-size: 13px;
             resize: vertical;
-            min-height: 90px;
-            transition: var(--transition);
-            line-height: 1.6;
-        }
-
-        textarea:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(22, 93, 255, 0.15);
         }
         
         .btn-group {
             display: flex;
-            gap: 12px;
-            margin-top: 24px;
+            gap: 10px;
+            margin-top: 20px;
             justify-content: center;
-            flex-wrap: wrap;
         }
         
         .btn {
-            padding: 12px 30px;
+            padding: 10px 25px;
             border: none;
-            border-radius: 8px;
+            border-radius: 4px;
             cursor: pointer;
-            font-size: 15px;
-            font-weight: 600;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
         }
         
         .btn-check {
-            background: var(--primary-color);
+            background: #3182ce;
             color: #fff;
-            box-shadow: 0 2px 8px rgba(22, 93, 255, 0.2);
-        }
-        
-        .btn-check:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(22, 93, 255, 0.3);
         }
         
         .btn-reset {
-            background: var(--danger-color);
+            background: #e53e3e;
             color: #fff;
-            box-shadow: 0 2px 8px rgba(245, 63, 63, 0.2);
-        }
-        
-        .btn-reset:hover {
-            background: #D4380D;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(245, 63, 63, 0.3);
         }
         
         .score-result {
-            margin-top: 24px;
-            padding: 20px;
-            background: var(--success-light);
-            border: 1px solid var(--success-color);
-            border-radius: 8px;
-            font-size: 17px;
-            font-weight: 600;
-            color: #0E6245;
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0fff4;
+            border: 1px solid #9ae6b4;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #22543d;
             display: none;
-            text-align: center;
-            box-shadow: 0 2px 8px rgba(0, 180, 42, 0.1);
         }
         
         .answer-comparison {
             margin-top: 20px;
-            padding: 20px;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
+            padding: 15px;
+            background: #fff5f5;
+            border: 1px solid #fc8181;
+            border-radius: 4px;
             display: none;
-            box-shadow: var(--shadow-sm);
-            max-height: 400px;
-            overflow-y: auto;
+            min-height: 120px;
         }
         
         .comparison-title {
-            font-weight: 600;
-            margin-bottom: 16px;
-            color: var(--primary-color);
-            font-size: 16px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid var(--border-color);
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #c53030;
         }
         
         .correct-answer, .wrong-answer {
-            margin-bottom: 12px;
-            padding: 12px 16px;
-            border-radius: 6px;
+            margin-bottom: 10px;
+            padding: 8px;
+            border-radius: 4px;
             line-height: 1.8;
+            min-height: 40px;
         }
         
         .correct-answer {
-            background: var(--success-light);
-            border-left: 4px solid var(--success-color);
-            color: #0E6245;
+            background: #e6f9f0;
+            border-left: 4px solid #38a169;
         }
         
         .wrong-answer {
-            background: var(--danger-light);
-            border-left: 4px solid var(--danger-color);
-            color: #B72424;
-        }
-
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #c5c9cf;
-            border-radius: 3px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f1f1;
-        }
-
-        @media (max-width: 768px) {
-            .exam-header {
-                padding: 16px 20px;
-                font-size: 16px;
-                margin: 0 10px 16px;
-            }
-            .container {
-                margin: 0 10px 20px;
-            }
-            .column {
-                padding: 20px;
-                flex: 100%;
-            }
-            .btn {
-                padding: 10px 20px;
-                width: 100%;
-            }
+            background: #fee;
+            border-left: 4px solid #e53e3e;
         }
     </style>
 </head>
 <body>
+<script>if(!sessionStorage.getItem("ai_trainer_auth"))location.replace("login.html?from="+encodeURIComponent(location.href));</script>
     <div class="exam-header">
-        <button class="back-btn" onclick="location.href='index.html'">← 返回</button>
-        人工智能训练师（三级）操作技能考核 - 智能健康监测系统的数据分析与优化
+        <button class="back-btn" onclick="window.parent.postMessage('backToIndex','*')">← 返回</button>
+        人工智能训练师（三级）操作技能考核 - 3.1.4 智能健康监测系统的数据分析与优化
     </div>
-
     <div class="container">
-        <!-- 左侧题目 -->
-        <div class="column" style="flex:1.1;">
+        <!-- 左侧：试题区域 -->
+        <div class="column">
             <div class="section-title">考试题目</div>
             <div class="question-content">
                 <p><strong>准考证号：</strong>__________</p>
                 <p><strong>试题代码：</strong>3.1.4</p>
                 <p><strong>试题名称：</strong>智能健康监测系统的数据分析与优化</p>
                 <p><strong>考核时间：</strong>20min</p>
-                
+
                 <h3>1. 场地设备要求</h3>
-                <p>人工智能训练师主机 1 台；Python 编译环境；智能健康监测系统数据集。</p>
-                
+                <p>(1) 人工智能训练师主机 1 台；</p>
+                <p>(2) Python 编译环境；</p>
+                <p>(3) 智能健康监测系统数据集。</p>
+
                 <h3>2. 工作任务</h3>
-                <p>根据健康监测数据集完成以下分析：</p>
-                <ul>
-                    <li>用户活动周期：分析健康指标变化趋势，确定高风险/安全时段</li>
-                    <li>健康指标偏好度：识别用户常用/少用监测功能</li>
-                    <li>系统响应与准确性：评估各功能响应时间，定位延迟原因</li>
-                    <li>输出分析报告并提出 3 个优化方向与解决方案</li>
-                </ul>
-                
+                <p>智能健康监测系统可实时监测血压、血糖、体脂等健康数据，结合云端服务提供健康建议与预警。请基于数据集完成分析与优化设计：</p>
+                <p>(1) 从<strong>用户活动周期、健康指标偏好度、系统响应与准确性</strong>三个维度开展分析，报告保存为 <strong>3.1.4-1.docx</strong>；</p>
+                <p>(2) 结合分析结果，提出3个优化方向及对应解决方案，文档保存为 <strong>3.1.4-2.docx</strong>；</p>
+                <p>所有文件统一存放至桌面“准考证号+身份证号后六位”考生文件夹。</p>
+
+                <h3>分析说明</h3>
+                <p>收缩压、舒张压归属血压监测功能；</p>
+                <p>血糖值归属血糖检测功能；</p>
+                <p>体脂值归属体脂分析功能。</p>
+
                 <h3>3. 技能要求</h3>
-                <p>(1) 能对智能产品数据进行全面分析并输出报告；</p>
-                <p>(2) 能提出合理优化需求与可落地解决方案。</p>
+                <p>(1) 能对单一智能产品数据进行全面分析并输出报告；</p>
+                <p>(2) 能根据数据结论提出优化需求；</p>
+                <p>(3) 能设计落地可行的智能解决方案。</p>
+
+                <h3>4. 质量指标</h3>
+                <p>(1) 分析报告全面可靠；</p>
+                <p>(2) 优化方向合理，具备应用价值；</p>
+                <p>(3) 解决方案切实可行。</p>
+
+                <h3>评分标准（总分15分）</h3>
+                <p>M1：用户活动周期，共3分（指标趋势、高风险时段、安全时段各1分）</p>
+                <p>M2：健康指标偏好度，共3分（青睐功能、少用功能各计分）</p>
+                <p>M3：系统响应时间，共3分（长/中/短响应功能各1分）</p>
+                <p>M4：优化方向+解决方案，共6分（每组方向+方案各1分）</p>
             </div>
         </div>
 
-        <!-- 右侧答题区 -->
+        <!-- 右侧：答题区域 -->
         <div class="column">
             <div class="section-title">答题区</div>
+            <div class="question-content">
+                <h3>一、用户活动周期</h3>
+                <p>健康指标变化趋势：</p>
+                <textarea class="text-answer" id="q1"></textarea>
 
-            <div class="item">
-                <label>1. 健康指标变化趋势</label>
-                <textarea id="q1"></textarea>
-            </div>
-            <div class="item">
-                <label>高风险时间段</label>
-                <textarea id="q2"></textarea>
-            </div>
-            <div class="item">
-                <label>安全时间段</label>
-                <textarea id="q3"></textarea>
-            </div>
+                <p>高风险时间段：</p>
+                <textarea class="text-answer" id="q2"></textarea>
 
-            <div class="item">
-                <label>2. 受用户青睐的功能</label>
-                <textarea id="q4"></textarea>
-            </div>
-            <div class="item">
-                <label>较少使用的功能</label>
-                <textarea id="q5"></textarea>
-            </div>
+                <p>安全时间段：</p>
+                <textarea class="text-answer" id="q3"></textarea>
 
-            <div class="item">
-                <label>3. 响应时间较长的功能</label>
-                <textarea id="q6"></textarea>
-            </div>
-            <div class="item">
-                <label>响应时间适中的功能</label>
-                <textarea id="q7"></textarea>
-            </div>
-            <div class="item">
-                <label>响应时间较短的功能</label>
-                <textarea id="q8"></textarea>
-            </div>
+                <h3>二、健康指标偏好度</h3>
+                <p>受用户青睐的功能：</p>
+                <textarea class="text-answer" id="q4"></textarea>
 
-            <div class="item">
-                <label>4. 优化方向1</label>
-                <textarea id="q9"></textarea>
-            </div>
-            <div class="item">
-                <label>解决方案1</label>
-                <textarea id="q10"></textarea>
-            </div>
-            <div class="item">
-                <label>优化方向2</label>
-                <textarea id="q11"></textarea>
-            </div>
-            <div class="item">
-                <label>解决方案2</label>
-                <textarea id="q12"></textarea>
-            </div>
-            <div class="item">
-                <label>优化方向3</label>
-                <textarea id="q13"></textarea>
-            </div>
-            <div class="item">
-                <label>解决方案3</label>
-                <textarea id="q14"></textarea>
+                <p>较少使用的功能：</p>
+                <textarea class="text-answer" id="q5"></textarea>
+
+                <h3>三、系统响应时间</h3>
+                <p>响应时间较长的功能：</p>
+                <textarea class="text-answer" id="q6"></textarea>
+
+                <p>响应时间适中的功能：</p>
+                <textarea class="text-answer" id="q7"></textarea>
+
+                <p>响应时间较短的功能：</p>
+                <textarea class="text-answer" id="q8"></textarea>
+
+                <h3>四、优化方向及解决方案</h3>
+                <p><strong>优化方向1</strong></p>
+                <textarea class="text-answer" id="q9"></textarea>
+                <p><strong>对应解决方案1</strong></p>
+                <textarea class="text-answer" id="q10"></textarea>
+
+                <p><strong>优化方向2</strong></p>
+                <textarea class="text-answer" id="q11"></textarea>
+                <p><strong>对应解决方案2</strong></p>
+                <textarea class="text-answer" id="q12"></textarea>
+
+                <p><strong>优化方向3</strong></p>
+                <textarea class="text-answer" id="q13"></textarea>
+                <p><strong>对应解决方案3</strong></p>
+                <textarea class="text-answer" id="q14"></textarea>
             </div>
 
             <div class="btn-group">
-                <button class="btn btn-check" id="btnCheck">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>检查答案
-                </button>
-                <button class="btn btn-reset" id="btnReset">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>重置答题
-                </button>
+                <button class="btn btn-check" id="btnCheck">检查打分</button>
+                <button class="btn btn-reset" id="btnReset">重置答题</button>
             </div>
 
-            <div class="score-result" id="scoreResult">
+            <div class="score-result">
                 本次得分：<span id="finalScore">0</span> / 15 分
             </div>
-
-            <div class="answer-comparison" id="answerComparison">
+            <div class="answer-comparison">
                 <div class="comparison-title">答案对比</div>
-                <div class="wrong-answer" id="wrongAnswer"></div>
-                <div class="correct-answer" id="correctAnswer"></div>
+                <div class="wrong-answer" id="wrongAnswer">无错误</div>
+                <div class="correct-answer" id="correctAnswer">无正确答案</div>
             </div>
         </div>
     </div>
 
-    <script>
-        const standard = {
-            q1: "血压在早晨（06:00-10:00）明显上升；血糖早餐后（07:00-09:00）显著升高；体脂稳定在0.17正常范围",
-            q2: "06:00-10:00（早晨血压偏高）",
-            q3: "10:00-次日06:00（指标稳定）",
-            q4: "血压监测、血糖检测",
-            q5: "体脂分析",
-            q6: "体脂分析（平均0.66125）",
-            q7: "血压监测（平均0.61925）",
-            q8: "血糖检测（平均0.59925）",
-            q9: "改进体脂分析功能，缩短响应时间",
-            q10: "优化体脂检测算法；升级硬件；推广体脂监测知识",
-            q11: "提升血压监测预警能力",
-            q12: "加强血压异常检测与智能预警机制",
-            q13: "优化血糖实时分析与反馈",
-            q14: "升级检测设备，提供实时健康建议"
-        };
+<script>
+    // 精确匹配规则（沿用原逻辑，不修改）
+    const standard = {
+        q1: "血压在早晨（06:00-10:00）明显上升；血糖早餐后（07:00-09:00）显著升高；体脂稳定在0.17正常范围",
+        q2: "06:00-10:00（早晨血压偏高）",
+        q3: "10:00-次日06:00（指标稳定）",
+        q4: "血压监测、血糖检测",
+        q5: "体脂分析",
+        q6: "体脂分析（平均0.66125）",
+        q7: "血压监测（平均0.61925）",
+        q8: "血糖检测（平均0.59925）",
+        q9: "改进体脂分析功能，缩短响应时间",
+        q10: "优化体脂检测算法；升级硬件；推广体脂监测知识",
+        q11: "提升血压监测预警能力",
+        q12: "加强血压异常检测与智能预警机制",
+        q13: "优化血糖实时分析与反馈",
+        q14: "升级检测设备，提供实时健康建议"
+    };
 
-        const scoring = [
-            {id:"q1",ans:standard.q1,score:1},{id:"q2",ans:standard.q2,score:1},
-            {id:"q3",ans:standard.q3,score:1},{id:"q4",ans:standard.q4,score:1},
-            {id:"q5",ans:standard.q5,score:1},{id:"q6",ans:standard.q6,score:1},
-            {id:"q7",ans:standard.q7,score:1},{id:"q8",ans:standard.q8,score:1},
-            {id:"q9",ans:standard.q9,score:1},{id:"q10",ans:standard.q10,score:1},
-            {id:"q11",ans:standard.q11,score:1},{id:"q12",ans:standard.q12,score:1},
-            {id:"q13",ans:standard.q13,score:1},{id:"q14",ans:standard.q14,score:1}
-        ];
+    const scoring = [
+        {id:"q1",ans:standard.q1,score:1},
+        {id:"q2",ans:standard.q2,score:1},
+        {id:"q3",ans:standard.q3,score:1},
+        {id:"q4",ans:standard.q4,score:1},
+        {id:"q5",ans:standard.q5,score:1},
+        {id:"q6",ans:standard.q6,score:1},
+        {id:"q7",ans:standard.q7,score:1},
+        {id:"q8",ans:standard.q8,score:1},
+        {id:"q9",ans:standard.q9,score:1},
+        {id:"q10",ans:standard.q10,score:1},
+        {id:"q11",ans:standard.q11,score:1},
+        {id:"q12",ans:standard.q12,score:1},
+        {id:"q13",ans:standard.q13,score:1},
+        {id:"q14",ans:standard.q14,score:1}
+    ];
 
-        const qNames = {
-            q1:"健康指标变化趋势",q2:"高风险时间段",q3:"安全时间段",
-            q4:"受用户青睐的功能",q5:"较少使用的功能",
-            q6:"响应时间较长的功能",q7:"响应时间适中的功能",q8:"响应时间较短的功能",
-            q9:"优化方向1",q10:"解决方案1",q11:"优化方向2",q12:"解决方案2",
-            q13:"优化方向3",q14:"解决方案3"
-        };
+    const qNames = {
+        q1:"健康指标变化趋势",
+        q2:"高风险时间段",
+        q3:"安全时间段",
+        q4:"受用户青睐的功能",
+        q5:"较少使用的功能",
+        q6:"响应时间较长的功能",
+        q7:"响应时间适中的功能",
+        q8:"响应时间较短的功能",
+        q9:"优化方向1",
+        q10:"解决方案1",
+        q11:"优化方向2",
+        q12:"解决方案2",
+        q13:"优化方向3",
+        q14:"解决方案3"
+    };
 
-        document.getElementById('btnCheck').onclick = function(){
-            this.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation:spin 1s infinite"></svg> 检查中...`;
-            this.disabled = true;
+    const allQ = ["q1","q2","q3","q4","q5","q6","q7","q8","q9","q10","q11","q12","q13","q14"];
 
-            setTimeout(()=>{
-                let total=0,wrong=[],right=[];
-                scoring.forEach(item=>{
-                    const v=document.getElementById(item.id).value.trim();
-                    const name=qNames[item.id];
-                    if(v===item.ans){total+=item.score;right.push(`✅ ${name}：${item.ans}（+${item.score}分）`);}
-                    else{wrong.push(`❌ ${name} 正确答案：${item.ans}`);}
-                });
+    document.getElementById('btnCheck').onclick = function(){
+        let total = 0;
+        let wrong = [];
+        let right = [];
+        scoring.forEach(item=>{
+            const v = document.getElementById(item.id).value.trim();
+            if(v === item.ans){
+                total += item.score;
+                right.push(`✅ ${qNames[item.id]}：作答正确 +${item.score}分`);
+            }else{
+                wrong.push(`❌ ${qNames[item.id]} 标准答案：${item.ans}`);
+            }
+        });
+        total = Math.min(total, 15);
+        document.getElementById('finalScore').textContent = total;
+        document.querySelector('.score-result').style.display = 'block';
+        document.querySelector('.answer-comparison').style.display = 'block';
+        document.getElementById('wrongAnswer').innerHTML = wrong.join('<br>') || '无错误';
+        document.getElementById('correctAnswer').innerHTML = right.join('<br>') || '全部正确';
+    };
 
-                document.getElementById('finalScore').textContent=total;
-                document.getElementById('scoreResult').style.display='block';
-                document.getElementById('wrongAnswer').innerHTML=wrong.join('<br>')||"🎉 全部正确！";
-                document.getElementById('correctAnswer').innerHTML=right.join('<br>');
-                document.getElementById('answerComparison').style.display='block';
-
-                this.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg>检查答案`;
-                this.disabled=false;
-            },500);
-        };
-
-        document.getElementById('btnReset').onclick = function(){
-            document.querySelectorAll('textarea').forEach(e=>e.value='');
-            document.getElementById('scoreResult').style.display='none';
-            document.getElementById('answerComparison').style.display='none';
-            this.innerHTML="✅ 已重置";
-            setTimeout(()=>this.innerHTML=`<svg width="16" height="16"></svg>重置答题`,1500);
-        };
-
-        const s=document.createElement('style');
-        s.textContent="@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}";
-        document.head.appendChild(s);
-    </script>
+    document.getElementById('btnReset').onclick = function(){
+        allQ.forEach(id => {
+            document.getElementById(id).value = '';
+        });
+        document.querySelector('.score-result').style.display = 'none';
+        document.querySelector('.answer-comparison').style.display = 'none';
+    };
+</script>
+<script>
+(function(){
+  var key = location.pathname.split('/').pop() || location.href.split('/').pop();
+  var ids = ['finalScore','scoreValue','scoreText','totalScore','scoreResult'];
+  function extractScore(el, id) {
+    var t = el.textContent || el.innerText || '';
+    if (id === 'scoreText' || id === 'totalScore') { var m = t.match(/^(\d+)/); return m ? parseInt(m[1]) : null; }
+    var n = parseFloat(t); return (!isNaN(n) && n > 0) ? n : null;
+  }
+  function observe() {
+    ids.forEach(function(id){
+      var el = document.getElementById(id);
+      if (!el) return;
+      new MutationObserver(function(){
+        var s = extractScore(el, id);
+        if (s !== null && s > 0) {
+          var scores = JSON.parse(localStorage.getItem('qScores')||'{}');
+          scores[key] = s;
+          localStorage.setItem('qScores', JSON.stringify(scores));
+        }
+      }).observe(el, {childList:true, characterData:true, subtree:true});
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', observe);
+  else observe();
+})();
+</script>
+<script src="score-tracker.js"></script>
 </body>
 </html>

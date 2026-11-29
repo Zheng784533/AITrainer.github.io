@@ -174,9 +174,9 @@
         }
     </style>
 </head>
-<body>
+<body><script>if(!sessionStorage.getItem("ai_trainer_auth"))location.replace("login.html?from="+encodeURIComponent(location.href));</script>
     <div class="exam-header">
-        <button class="back-btn" onclick="location.href='index.html'">← 返回</button>
+        <button class="back-btn" onclick="window.parent.postMessage('backToIndex','*')">← 返回</button>
         人工智能训练师（三级）操作技能考核 - 用户行为数据处理与分析流程设计
     </div>
     <div class="container">
@@ -347,5 +347,6 @@ print("年龄段用户数：\n", age_counts)
             document.getElementById('answerComparison').style.display = 'none';
         };
     </script>
+<script src="score-tracker.js"></script>
 </body>
 </html>

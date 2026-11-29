@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>人工智能训练师（三级）操作技能考核</title>
+    <title>人工智能训练师（三级）操作技能考核 - 1.2.5</title>
     <style>
         * {
             margin: 0;
@@ -11,166 +11,187 @@
             box-sizing: border-box;
             font-family: "Microsoft YaHei", Arial, sans-serif;
         }
+        
         body {
             background-color: #f5f7fa;
-            padding: 20px;
-        }
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            gap: 20px;
-            height: calc(100vh - 40px);
-        }
-        /* 左侧题目区域 */
-        .question-area {
-            width: 50%;
-            background: #fff;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            padding: 25px;
-            overflow-y: auto;
-        }
-        .question-title {
-            font-size: 20px;
-            font-weight: bold;
-            color: #2c3e50;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-        .question-content {
-            line-height: 1.8;
-            color: #34495e;
-            font-size: 15px;
-        }
-        .question-content h3 {
-            margin: 15px 0 10px;
-            color: #2980b9;
-        }
-        /* 右侧答题区域 */
-        .answer-area {
-            width: 50%;
-            background: #fff;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            padding: 25px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-        .answer-title {
-            font-size: 18px;
-            font-weight: bold;
-            color: #2c3e50;
-        }
-        textarea {
-            width: 100%;
-            height: 220px;
-            padding: 15px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            resize: none;
-            font-size: 14px;
+            color: #333;
             line-height: 1.6;
         }
-        /* 按钮区域 */
-        .btn-group {
+        
+        .exam-header {
+            background: #2c5282;
+            color: #fff;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 20px auto;
+            max-width: 1400px;
+            border-radius: 8px 8px 0 0;
             display: flex;
-            gap: 15px;
-            margin-top: 10px;
+            justify-content: space-between;
+            align-items: center;
         }
-        button {
-            padding: 10px 25px;
+        .back-btn {
+            background: #fff;
+            color: #2c5282;
             border: none;
-            border-radius: 6px;
-            font-size: 15px;
+            padding: 6px 12px;
+            border-radius: 4px;
             cursor: pointer;
-            transition: 0.3s;
+            font-weight: bold;
         }
-        .btn-check {
-            background: #3498db;
-            color: #fff;
+        
+        .container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto 20px;
+            background: #fff;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0.1);
+            overflow: hidden;
         }
-        .btn-reset {
-            background: #f39c12;
-            color: #fff;
+        
+        .column {
+            flex: 1;
+            padding: 20px;
+            border-right: 1px solid #e2e8f0;
+            overflow-y: auto;
+            max-height: 85vh;
         }
-        .btn-back {
-            background: #95a5a6;
-            color: #fff;
+        
+        .column:last-child {
+            border-right: none;
         }
-        button:hover {
-            opacity: 0.9;
-        }
-        /* 评分与对比区域 */
-        .score-area {
-            padding: 15px;
-            border-radius: 6px;
-            margin-top: 10px;
+        
+        .section-title {
             font-size: 16px;
             font-weight: bold;
+            margin-bottom: 15px;
+            color: #2d3748;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
         }
-        .correct {
-            background: #e8f5e9;
-            color: #2e7d32;
-            border: 1px solid #c8e6c9;
+        
+        .question-content {
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 20px;
         }
-        .error {
-            background: #ffebee;
-            color: #c62828;
-            border: 1px solid #ffcdd2;
+
+        .text-answer {
+            width: 100%;
+            height: 120px;
+            margin: 8px 0;
+            padding: 8px;
+            border: 1px solid #ddd;
+            font-size: 13px;
+            resize: vertical;
         }
-        .compare-box {
-            margin-top: 15px;
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-check {
+            background: #3182ce;
+            color: #fff;
+        }
+        
+        .btn-reset {
+            background: #e53e3e;
+            color: #fff;
+        }
+        
+        .score-result {
+            margin-top: 20px;
             padding: 15px;
-            background: #fafafa;
-            border-radius: 6px;
-            border: 1px solid #eee;
+            background: #f0fff4;
+            border: 1px solid #9ae6b4;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            display: none;
         }
-        .compare-title {
+        
+        .answer-comparison {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff5f5;
+            border: 1px solid #fc8181;
+            border-radius: 4px;
+            display: none;
+            min-height: 120px;
+        }
+        
+        .comparison-title {
             font-weight: bold;
             margin-bottom: 10px;
-            color: #2c3e50;
+            color: #c53030;
         }
-        .user-answer, .standard-answer {
+        
+        .correct-answer, .wrong-answer {
             margin-bottom: 10px;
-            padding: 10px;
+            padding: 8px;
             border-radius: 4px;
+            line-height: 1.8;
+            min-height: 40px;
         }
-        .user-answer {
-            background: #fff3e0;
-            border: 1px solid #ffe0b2;
+        
+        .correct-answer {
+            background: #e6f9f0;
+            border-left: 4px solid #38a169;
         }
-        .standard-answer {
-            background: #e3f2fd;
-            border: 1px solid #bbdefb;
+        
+        .wrong-answer {
+            background: #fee;
+            border-left: 4px solid #e53e3e;
         }
     </style>
 </head>
 <body>
+<script>if(!sessionStorage.getItem("ai_trainer_auth"))location.replace("login.html?from="+encodeURIComponent(location.href));</script>
+    <div class="exam-header">
+        <button class="back-btn" onclick="window.parent.postMessage('backToIndex','*')">← 返回</button>
+        人工智能训练师（三级）操作技能考核 - 1.2.5 腾讯云智能数智人系统优化
+    </div>
     <div class="container">
-        <!-- 左侧题目 -->
-        <div class="question-area">
-            <div class="question-title">人工智能训练师（三级）操作技能考核</div>
+        <div class="column" style="flex: 1.1;">
+            <div class="section-title">考试题目</div>
             <div class="question-content">
-                <h3>试题名称：腾讯云智能数智人系统业务模块效果优化</h3>
+                <p><strong>准考证号：</strong>__________</p>
+                <p><strong>试题代码：</strong>1.2.5</p>
+                <p><strong>试题名称：</strong>腾讯云智能数智人系统业务模块效果优化</p>
                 <p><strong>考核时间：</strong>30min</p>
-                <br>
-                <h3>1.场地设备要求</h3>
-                <p>（1）人工智能训练师主机1台。</p>
-                <br>
-                <h3>2.工作任务</h3>
+                
+                <h3>1. 场地设备要求</h3>
+                <p>（1）人工智能训练师主机 1 台。</p>
+
+                <h3>2. 工作任务</h3>
                 <p>针对腾讯云智能数智人系统，目前用户反馈中存在一些显著的问题，如数智人响应不准确、缺乏个性化交互能力等，这些问题直接影响了用户的使用体验和系统的服务质量。作为人工智能训练师，任务是结合人工智能技术和业务知识，对该系统的相关模块进行优化设计与实现。</p>
-                <p>（1）请列举腾讯云智能数智人系统业务模块中用户反映最强烈的几个问题，并解释这些问题为什么会让用户感到不满，影响他们的使用体验。</p>
-                <p>（2）设你要优化腾讯云智能数智人系统业务模块，以提升用户体验和服务质量。请设计一个优化方案，列出关键的实施步骤，并描述你期望的优化效果。</p>
-                <br>
-                <h3>3.技能要求</h3>
-                <p>（1）能够结合业务知识，识别业务流程中单一模块的问题；</p>
-                <p>（2）能够结合人工智能技术设计业务模块优化方案并推动实现。</p>
-                <br>
-                <h3>4.质量指标</h3>
-                <p>（1）深刻理解数据，细致分析</p>
-                <br>
+                <p>(1) 请列举腾讯云智能数智人系统业务模块中用户反映最强烈的几个问题，并解释这些问题为什么会让用户感到不满，影响他们的使用体验。</p>
+                <p>(2) 设你要优化腾讯云智能数智人系统业务模块，以提升用户体验和服务质量。请设计一个优化方案，列出关键的实施步骤，并描述你期望的优化效果。</p>
+
+                <h3>3. 技能要求</h3>
+                <p>(1) 能够结合业务知识，识别业务流程中单一模块的问题；</p>
+                <p>(2) 能够结合人工智能技术设计业务模块优化方案并推动实现。</p>
+
+                <h3>4. 质量指标</h3>
+                <p>(1) 深刻理解数据，细致分析。</p>
+
                 <h3>评分标准（总分25分）</h3>
                 <p>M1：列出问题，每个2分，共6分</p>
                 <p>M2：问题解释，每个2分，共6分</p>
@@ -179,127 +200,178 @@
                 <p>M5：优化效果描述，1分</p>
             </div>
         </div>
+        <div class="column" style="flex: 1;">
+            <div class="section-title">答题区</div>
+            <div style="margin-top:10px;">
+                <p><strong>一、1.2.5-1 问题列举与原因解释</strong></p>
+                <textarea class="text-answer" id="answer1" placeholder="在此输入腾讯云智能数智人系统问题及原因解释..."></textarea>
 
-        <!-- 右侧答题 -->
-        <div class="answer-area">
-            <div class="answer-title">1.2.5-1 请输入答案：</div>
-            <textarea id="answer1" placeholder="在此输入腾讯云智能数智人系统问题及原因解释..."></textarea>
-
-            <div class="answer-title">1.2.5-2 请输入答案：</div>
-            <textarea id="answer2" placeholder="在此输入优化方案、实施步骤及优化效果..."></textarea>
-
-            <div class="btn-group">
-                <button class="btn-check" onclick="checkScore()">检查打分</button>
-                <button class="btn-reset" onclick="resetAnswer()">重置题目</button>
-                <button class="btn-back" onclick="location.href='index.html'">返回首页</button>
+                <p style="margin-top:15px;"><strong>二、1.2.5-2 优化方案、实施步骤与预期效果</strong></p>
+                <textarea class="text-answer" id="answer2" placeholder="在此输入优化方案、实施步骤及优化效果..."></textarea>
             </div>
 
-            <div id="scoreResult" class="score-area"></div>
-            <div id="compareArea" class="compare-box" style="display: none;"></div>
+            <div class="btn-group">
+                <button class="btn btn-check" id="btnCheck">检查打分</button>
+                <button class="btn btn-reset" id="btnReset">重置答题</button>
+            </div>
+
+            <div class="score-result">
+                本次得分：<span id="finalScore">0</span> / 25 分
+            </div>
+            <div class="answer-comparison">
+                <div class="comparison-title">答案对比</div>
+                <div class="wrong-answer" id="wrongAnswer">无错误</div>
+                <div class="correct-answer" id="correctAnswer">无正确答案</div>
+            </div>
         </div>
     </div>
 
-    <script>
-        // 标准答案
-        const standardAnswer = {
-            answer1: `问题一：数智人响应不准确
+<script>
+    // 关键词模糊匹配
+    function fuzzyMatch(user, target) {
+        if (!user) return false;
+        let u = user.trim().toLowerCase().replace(/\s+/g, '');
+        let t = target.trim().toLowerCase().replace(/\s+/g, '');
+        return u.includes(t) || t.includes(u);
+    }
+
+    // 标准答案
+    const standardAnswer = {
+        answer1: `问题一：数智人响应不准确
 用户不满原因：数据准确性是智能数智人核心指标，回答错误会让用户失去信心，认为系统不可靠。
 影响体验：互动无效浪费时间，用户转向其他服务渠道。
-
 问题二：缺乏个性化交互能力
 用户不满原因：无法记住用户偏好与历史记录，不能个性化服务，用户感觉不被重视。
 影响体验：数智人不够智能，降低用户依赖度与忠诚度。
-
 问题三：用户界面不友好
 用户不满原因：操作步骤繁琐，紧急情况易焦虑，日常使用意愿低。
 影响体验：操作浪费时间，带来使用困惑。`,
-            answer2: `优化步骤1：算法优化提升响应准确性
+        answer2: `优化步骤1：算法优化提升响应准确性
 A. 收集并标注业务相关数据
 B. 深度学习模型训练与语义优化
 C. 结合用户反馈持续迭代
-
 优化步骤2：构建个性化推荐机制
 A. 基于用户行为构建用户画像
 B. 根据画像提供个性化服务
 C. 动态调整个性化推荐与界面
-
 优化步骤3：优化用户界面设计
 简化操作流程，减少冗余步骤，优化视觉展示
+优化效果：响应准确率提升，个性化体验增强，界面易用，用户满意度与忠诚度显著提高。`
+    };
 
-优化效果：响应准确率提升，个性化体验增强，界面易用，用户满意度与忠诚度显著提高。`,
-            score: {
-                m1: 6,
-                m2: 6,
-                m3: 6,
-                m4: 6,
-                m5: 1
+    document.getElementById('btnCheck').onclick = function(){
+        let total = 0;
+        let wrongList = [];
+        let rightList = [];
+        const userAns1 = document.getElementById('answer1').value.trim();
+        const userAns2 = document.getElementById('answer2').value.trim();
+
+        // ========== M1 列出问题 共6分（每题2分） ==========
+        const problemKeys = ["数智人响应不准确", "缺乏个性化交互能力", "用户界面不友好"];
+        problemKeys.forEach(item => {
+            if(fuzzyMatch(userAns1, item)){
+                total += 2;
+                rightList.push(`✅ 问题：${item} +2分(M1)`);
+            }else{
+                wrongList.push(`❌ 缺失问题：${item}`);
             }
-        };
+        });
 
-        // 检查打分
-        function checkScore() {
-            const userAns1 = document.getElementById('answer1').value.trim();
-            const userAns2 = document.getElementById('answer2').value.trim();
-            const scoreResult = document.getElementById('scoreResult');
-            const compareArea = document.getElementById('compareArea');
-            
-            // 基础得分（匹配关键词）
-            let total = 0;
-            // 问题列出得分
-            if(userAns1.includes('响应不准确')) total += 2;
-            if(userAns1.includes('个性化交互')) total += 2;
-            if(userAns1.includes('界面不友好')) total += 2;
-            // 解释得分
-            if(userAns1.includes('不可靠') || userAns1.includes('浪费时间')) total += 2;
-            if(userAns1.includes('不被重视') || userAns1.includes('依赖度低')) total += 2;
-            if(userAns1.includes('步骤繁琐') || userAns1.includes('困惑')) total += 2;
-            // 方案步骤得分
-            if(userAns2.includes('算法优化')) total += 2;
-            if(userAns2.includes('个性化')) total += 2;
-            if(userAns2.includes('界面优化')) total += 2;
-            // 步骤描述得分
-            if(userAns2.includes('数据') && userAns2.includes('模型')) total += 2;
-            if(userAns2.includes('用户画像') && userAns2.includes('推荐')) total += 2;
-            if(userAns2.includes('简化流程') || userAns2.includes('操作')) total += 2;
-            // 效果得分
-            if(userAns2.includes('体验提升') || userAns2.includes('满意度')) total += 1;
-
-            // 显示结果
-            if(total === 25) {
-                scoreResult.className = 'score-area correct';
-                scoreResult.innerHTML = `✅ 得分：${total}/25分，答案完全正确！`;
-                compareArea.style.display = 'none';
-            } else {
-                scoreResult.className = 'score-area error';
-                scoreResult.innerHTML = `❌ 得分：${total}/25分，答案存在错误`;
-                
-                // 显示对比
-                compareArea.style.display = 'block';
-                compareArea.innerHTML = `
-                    <div class="compare-title">答案对比</div>
-                    <div class="user-answer">
-                        <strong>你的答案1：</strong><br>${userAns1 || '未填写'}
-                    </div>
-                    <div class="standard-answer">
-                        <strong>标准答案1：</strong><br>${standardAnswer.answer1}
-                    </div>
-                    <div class="user-answer">
-                        <strong>你的答案2：</strong><br>${userAns2 || '未填写'}
-                    </div>
-                    <div class="standard-answer">
-                        <strong>标准答案2：</strong><br>${standardAnswer.answer2}
-                    </div>
-                `;
-            }
+        // ========== M2 问题解释 共6分（每题2分） ==========
+        const explainKeys = ["不可靠", "浪费时间", "不被重视", "依赖度低", "步骤繁琐", "使用困惑"];
+        let explainCount = 0;
+        explainKeys.forEach(item => {
+            if(fuzzyMatch(userAns1, item)) explainCount++;
+        });
+        let m2 = Math.min(explainCount * 2, 6);
+        total += m2;
+        if(m2 > 0){
+            rightList.push(`✅ 问题解释完整 +${m2}分(M2)`);
+        }else{
+            wrongList.push(`❌ 未对问题进行解释，未得M2分数`);
         }
 
-        // 重置答案
-        function resetAnswer() {
-            document.getElementById('answer1').value = '';
-            document.getElementById('answer2').value = '';
-            document.getElementById('scoreResult').innerHTML = '';
-            document.getElementById('compareArea').style.display = 'none';
+        // ========== M3 优化步骤 共6分（每题2分） ==========
+        const stepKeys = ["算法优化", "个性化", "界面优化"];
+        stepKeys.forEach(item => {
+            if(fuzzyMatch(userAns2, item)){
+                total += 2;
+                rightList.push(`✅ 优化步骤：${item} +2分(M3)`);
+            }else{
+                wrongList.push(`❌ 缺失步骤：${item}`);
+            }
+        });
+
+        // ========== M4 步骤描述 共6分（每题2分） ==========
+        const descKeys = ["数据", "模型", "用户画像", "简化流程"];
+        let descCount = 0;
+        descKeys.forEach(item => {
+            if(fuzzyMatch(userAns2, item)) descCount++;
+        });
+        let m4 = Math.min(descCount * 2, 6);
+        total += m4;
+        if(m4 > 0){
+            rightList.push(`✅ 步骤描述详细 +${m4}分(M4)`);
+        }else{
+            wrongList.push(`❌ 步骤描述简略，未得M4分数`);
         }
-    </script>
+
+        // ========== M5 优化效果 1分 ==========
+        if(fuzzyMatch(userAns2, "满意度") || fuzzyMatch(userAns2, "体验提升")){
+            total += 1;
+            rightList.push(`✅ 优化效果描述完整 +1分(M5)`);
+        }else{
+            wrongList.push(`❌ 未描述优化效果，未得M5分数`);
+        }
+
+        // 总分上限控制
+        total = Math.min(total, 25);
+
+        // 渲染页面结果
+        document.getElementById('finalScore').innerText = total;
+        document.querySelector('.score-result').style.display = 'block';
+        document.querySelector('.answer-comparison').style.display = 'block';
+
+        document.getElementById('wrongAnswer').innerHTML = wrongList.join('<br>') || '无错误';
+        document.getElementById('correctAnswer').innerHTML = rightList.join('<br>') || '全部正确';
+    };
+
+    // 重置功能
+    document.getElementById('btnReset').onclick = function(){
+        document.getElementById('answer1').value = '';
+        document.getElementById('answer2').value = '';
+        document.querySelector('.score-result').style.display = 'none';
+        document.querySelector('.answer-comparison').style.display = 'none';
+    };
+</script>
+
+<script>
+(function(){
+  var key = location.pathname.split('/').pop() || location.href.split('/').pop();
+  var ids = ['finalScore','scoreValue','scoreText','totalScore','scoreResult'];
+  function extractScore(el, id) {
+    var t = el.textContent || el.innerText || '';
+    if (id === 'scoreText' || id === 'totalScore') { var m = t.match(/^(\d+)/); return m ? parseInt(m[1]) : null; }
+    var n = parseFloat(t); return (!isNaN(n) && n > 0) ? n : null;
+  }
+  function observe() {
+    ids.forEach(function(id){
+      var el = document.getElementById(id);
+      if (!el) return;
+      new MutationObserver(function(){
+        var s = extractScore(el, id);
+        if (s !== null && s > 0) {
+          var scores = JSON.parse(localStorage.getItem('qScores')||'{}');
+          scores[key] = s;
+          localStorage.setItem('qScores', JSON.stringify(scores));
+        }
+      }).observe(el, {childList:true, characterData:true, subtree:true});
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', observe);
+  else observe();
+})();
+</script>
+<script src="score-tracker.js"></script>
 </body>
 </html>

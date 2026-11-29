@@ -176,9 +176,9 @@
         }
     </style>
 </head>
-<body>
+<body><script>if(!sessionStorage.getItem("ai_trainer_auth"))location.replace("login.html?from="+encodeURIComponent(location.href));</script>
     <div class="exam-header">
-        <button class="back-btn" onclick="location.href='index.html'">← 返回</button>
+        <button class="back-btn" onclick="window.parent.postMessage('backToIndex','*')">← 返回</button>
         人工智能训练师（三级）操作技能考核 - 1.1.5 智能交通系统的数据采集、处理和审核流程设计
     </div>
     <div class="container">
@@ -351,5 +351,6 @@ print("不同年龄段的驾驶员数:\n", age_group_counts)
         document.getElementById('answerComparison').style.display = 'none';
     };
 </script>
+<script src="score-tracker.js"></script>
 </body>
 </html>

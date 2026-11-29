@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -185,9 +185,9 @@
         }
     </style>
 </head>
-<body>
+<body><script>if(!sessionStorage.getItem("ai_trainer_auth"))location.replace("login.html?from="+encodeURIComponent(location.href));</script>
     <div class="exam-header">
-        <button class="back-btn" onclick="location.href='index.html'">← 返回</button>
+        <button class="back-btn" onclick="window.parent.postMessage('backToIndex','*')">← 返回</button>
         人工智能训练师（三级）操作技能考核 - 3.2.3 面部表情识别系统交互流程设计
     </div>
     <div class="container">
@@ -260,13 +260,13 @@ input_data = <input type="text" class="blank" id="b3">
 ort_inputs = {ort_session.get_inputs()[0].name: input_data}
 
 # 运行模型，进行预测 3分
-ort_outs = <input type="text" class="blank" id="b4">
+ort_outs = <input type="text" class="blank" id="b4">(None, ort_inputs)
 
 # 解码模型输出，找到预测概率最高的情感类别 3分
-predicted_label = <input type="text" class="blank" id="b5">
+predicted_label = <input type="text" class="blank" id="b5">(ort_outs[0])
 
 # 根据预测的标签找到对应的情感名称 3分
-predicted_emotion = <input type="text" class="blank" id="b6">
+predicted_emotion = <input type="text" class="blank" id="b6">[predicted_label]
 
 # 输出预测的情感
 print(f"Predicted emotion: {predicted_emotion}")
@@ -308,9 +308,9 @@ print(f"Predicted emotion: {predicted_emotion}")
         { id:"b1", ans:"{'neutral':0, 'happiness':1, 'surprise':2, 'sadness':3, 'anger':4, 'disgust':5, 'fear':6, 'contempt':7}", score:3 },
         { id:"b2", ans:"ort.InferenceSession('emotion-ferplus.onnx')", score:3 },
         { id:"b3", ans:"preprocess('img_test.png')", score:3 },
-        { id:"b4", ans:"ort_session.run(None, ort_inputs)", score:3 },
-        { id:"b5", ans:"np.argmax(ort_outs[0])", score:3 },
-        { id:"b6", ans:"list(emotion_table.keys())[predicted_label]", score:3 },
+        { id:"b4", ans:"ort_session.run", score:3 },
+        { id:"b5", ans:"np.argmax", score:3 },
+        { id:"b6", ans:"list(emotion_table.keys())", score:3 },
     ];
 
     // 打分逻辑
@@ -355,5 +355,33 @@ print(f"Predicted emotion: {predicted_emotion}")
         document.getElementById('answerComparison').style.display = 'none';
     };
 </script>
+<script>
+(function(){
+  var key = location.pathname.split('/').pop() || location.href.split('/').pop();
+  var ids = ['finalScore','scoreValue','scoreText','totalScore','scoreResult'];
+  function extractScore(el, id) {
+    var t = el.textContent || el.innerText || '';
+    if (id === 'scoreText' || id === 'totalScore') { var m = t.match(/^(\d+)/); return m ? parseInt(m[1]) : null; }
+    var n = parseFloat(t); return (!isNaN(n) && n > 0) ? n : null;
+  }
+  function observe() {
+    ids.forEach(function(id){
+      var el = document.getElementById(id);
+      if (!el) return;
+      new MutationObserver(function(){
+        var s = extractScore(el, id);
+        if (s !== null && s > 0) {
+          var scores = JSON.parse(localStorage.getItem('qScores')||'{}');
+          scores[key] = s;
+          localStorage.setItem('qScores', JSON.stringify(scores));
+        }
+      }).observe(el, {childList:true, characterData:true, subtree:true});
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', observe);
+  else observe();
+})();
+</script>
+<script src="score-tracker.js"></script>
 </body>
 </html>
